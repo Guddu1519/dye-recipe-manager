@@ -4,7 +4,7 @@
   <title>MTM</title>
   <link rel="icon" type="image/svg+xml" href="mtm-favicon.svg?v=5">
   <link rel="shortcut icon" type="image/svg+xml" href="mtm-favicon.svg?v=5">
-  <link rel="apple-touch-icon" href="mtm-favicon.png?v=5">
+  <link rel="apple-touch-icon" href="mtm-iphone-home-icon.png?v=4">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
   <style>
@@ -48,19 +48,11 @@ th{background:#dbeafe}
     @keyframes toastIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
     @keyframes toastOut{from{opacity:1;transform:translateY(0) scale(1)}to{opacity:0;transform:translateY(-8px) scale(.98)}}
     .muted{color:#64748b;font-size:13px}
-    .dashboardHero{background:linear-gradient(135deg,#0f172a,#1e3a8a);color:white;border-radius:14px;padding:20px;display:grid;grid-template-columns:1.3fr .7fr;gap:18px;align-items:center;box-shadow:0 14px 40px #0f172a26}
-    .dashboardHero h2{font-size:30px;margin:0 0 8px}
-    .dashboardHero p{margin:0;color:#dbeafe}
-    .dashboardLogoBox{display:flex;align-items:center;justify-content:flex-end;gap:14px;text-align:right;min-width:520px}
-    .dashboardLogo{width:90px;height:90px;border-radius:18px;background:white;object-fit:contain;padding:6px}
-    .dashboardCompany{font-size:24px;font-weight:bold;line-height:1.1;white-space:nowrap}
-    .dashboardAddress{font-size:13px;color:#dbeafe;margin-top:6px;white-space:nowrap}
     .statGrid{display:grid;grid-template-columns:repeat(4,minmax(140px,1fr));gap:12px}
     .stat{background:linear-gradient(135deg,#eff6ff,#fff);border:1px solid #bfdbfe;border-radius:10px;padding:14px;position:relative;overflow:hidden}
     .stat:after{content:"";position:absolute;right:-20px;top:-25px;width:70px;height:70px;background:#dbeafe;border-radius:999px;opacity:.75}
     .stat span{position:relative;z-index:1;color:#475569;font-size:13px;font-weight:bold;text-transform:uppercase;letter-spacing:.04em}
     .stat b{position:relative;z-index:1;display:block;font-size:28px;margin-top:6px;color:#1d4ed8}
-    .dashboardGrid{display:grid;grid-template-columns:1.2fr .8fr;gap:15px;margin-top:15px}
     .dashPanel{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:15px;box-shadow:0 2px 10px #0001}
     .dashPanel h3{margin:0 0 10px}
     .dashList{display:grid;gap:8px}
@@ -407,39 +399,25 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     th{position:sticky;top:0;background:#f1f5f9;color:#334155;font-size:12px;text-transform:uppercase;letter-spacing:.04em;z-index:2}
     tbody tr:nth-child(even) td{background:#f8fafc}
     tbody tr:hover td{background:#eef6ff}
-    .dashboardHero{background:#fff;color:#26343b;border:1px solid #e2e5e7;border-left:4px solid #ba271e;border-radius:12px;box-shadow:0 5px 18px #17212b08}
-    .dashboardHero h2{color:#26343b}
-    .dashboardHero p{color:#67727a}
-    .dashboardLogo{background:transparent;border-radius:0;padding:0;box-shadow:none;object-fit:contain}
-    .dashboardCompany{color:#26343b}
-    .dashboardAddress{color:#67727a}
-    .statGrid{grid-template-columns:repeat(4,minmax(160px,1fr))}
-    .stat,.reportCard{border-color:#e2e5e7;border-radius:10px;box-shadow:none;background:#fff}
-    .stat{border-top:2px solid #ba271e}
-    .stat:after{display:none}
-    .stat span,.reportCard span{color:#67727a;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
-    .stat b,.reportCard b{color:#26343b}
-    .downloadAppCard{background:#fff;border-color:#e2e5e7;box-shadow:none}
-    .barFill{background:#ba271e}
+    #dashboard .statGrid{grid-template-columns:repeat(4,minmax(160px,1fr))}
+    #dashboard .stat,.reportCard{border-color:#e2e5e7;border-radius:10px;box-shadow:none;background:#fff}
+    #dashboard .stat{border-top:2px solid #ba271e}
+    #dashboard .stat:after{display:none}
+    #dashboard .statCopy > span,.reportCard span{color:#67727a;text-transform:none;letter-spacing:0;font-size:12.5px;font-weight:600}
+    #dashboard .stat b,.reportCard b{color:#26343b}
     .workflowStep{border-color:#e2e5e7}
     .workflowStep span{color:#a42c23}
     .erpChartGrid{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:15px}
     .erpChart{background:white;border:1px solid #e2e8f0;border-radius:14px;padding:15px;box-shadow:0 10px 28px #0f172a0c}
     .erpChart h3{margin:0 0 12px;color:#0f172a}
-    .barRow{display:grid;grid-template-columns:120px 1fr auto;gap:10px;align-items:center;margin:8px 0;color:#475569}
-    .barTrack{height:10px;background:#e2e8f0;border-radius:999px;overflow:hidden}
-    .barFill{height:100%;background:linear-gradient(90deg,#2563eb,#16a34a);border-radius:999px}
     .workflowSteps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin:12px 0}
     .workflowStep{background:#f8fafc;border:1px solid #dbeafe;border-radius:12px;padding:10px;color:#334155;font-weight:700;font-size:13px}
     .workflowStep span{display:block;color:#2563eb;font-size:12px;text-transform:uppercase;margin-bottom:4px}
-    .downloadAppCard{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:15px;background:linear-gradient(135deg,#ecfeff,#ffffff)}
-    .downloadAppCard h3{margin:0 0 6px;color:#0f172a}
-    .downloadAppCard p{margin:0;color:#64748b}
     .footerLine{margin-left:0;background:transparent;border:0}
-    @media(max-width:900px){.statGrid,.dashboardHero,.dashboardGrid,.contactGrid,.stockGrid,.reportGrid,.compareGrid{grid-template-columns:1fr}.dashboardLogoBox{justify-content:flex-start;text-align:left;min-width:0}.quickActions{grid-template-columns:1fr 1fr}.stockSummary{grid-template-columns:1fr}}
+    @media(max-width:900px){#dashboard .statGrid,.contactGrid,.stockGrid,.reportGrid,.compareGrid{grid-template-columns:1fr}.quickActions{grid-template-columns:1fr 1fr}.stockSummary{grid-template-columns:1fr}}
     @media(max-width:900px){header{left:0}.sidebarHotspot{display:block;width:22px;z-index:1100}.sidebarOpen .sidebarOverlay{display:block}nav,nav:hover{width:min(82vw,260px);transform:translateX(-105%);transition:.2s ease}.sidebarOpen nav{transform:translateX(0)}section{margin-left:0;padding-left:18px;padding-right:18px}.footerLine{margin-left:0}.erpChartGrid,.workflowSteps{grid-template-columns:1fr}}
-    @media(max-width:700px){.dashboardLogo{display:none!important}.dashboardLogoBox{display:block!important}.dashboardCompany{font-size:22px!important;white-space:nowrap!important}.dashboardAddress{font-size:12px!important;white-space:normal!important}.downloadAppCard{display:block!important;overflow:visible!important}.downloadAppCard .btn{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-top:12px!important;text-align:center!important;padding-left:12px!important;padding-right:12px!important}.downloadAppCard h3{font-size:18px!important}.downloadAppCard p{font-size:13px!important;line-height:1.35!important;margin-bottom:12px!important}.row,.dyeRow,.statGrid,.signatureGrid,.quickActions{grid-template-columns:1fr}.downloadAppCard{display:block}.downloadAppCard .btn{margin-top:12px}table{font-size:13px;min-width:650px}.card{overflow-x:auto}.auth-card{padding:18px}.logout{margin-left:0}header{height:auto;min-height:72px;flex-direction:row;align-items:center}.brandLeft{align-items:center}.siteLogo{width:46px;height:46px}.companyHeader{text-align:left;margin-left:0}.appTitle p{margin:6px 0 0}nav button,.btn{width:100%;padding:14px}.dashboardHero{padding:16px}.dashboardHero h2{font-size:24px}.dashboardLogo{width:72px;height:72px}.contactActions .btn{width:100%}.bellWrap{width:100%;order:12}.bellBtn{width:100%}.notificationPanel{left:0;right:auto;width:100%}.stockHeaderRow{flex-direction:column}section{padding-top:150px}.toastContainer{left:16px;right:16px;top:18px}.successToast{text-align:center}}
-    @media(max-width:700px){.dashboardLogo{display:none!important}.dashboardLogoBox{display:block!important}.dashboardCompany{font-size:22px!important;white-space:nowrap!important}.dashboardAddress{font-size:12px!important;white-space:normal!important}.downloadAppCard{display:block!important;overflow:visible!important}.downloadAppCard .btn{display:block!important;width:100%!important;max-width:100%!important;box-sizing:border-box!important;margin-top:12px!important;text-align:center!important;padding-left:12px!important;padding-right:12px!important}.downloadAppCard h3{font-size:18px!important}.downloadAppCard p{font-size:13px!important;line-height:1.35!important;margin-bottom:12px!important}.mobileMenuBtn{width:42px;height:42px;flex-basis:42px}nav{width:min(82vw,260px);gap:3px;padding:10px 10px}nav:before{font-size:20px;padding:5px 8px 12px;margin-bottom:5px}nav button{padding:8px 10px!important;font-size:13px;line-height:1.05;border-radius:10px;min-height:0}nav button:before{width:22px!important;height:22px!important;flex-basis:22px!important}nav .logout{padding:9px 10px!important;margin-top:auto}nav .role-badge{padding:8px 8px!important;font-size:12px}}
+    @media(max-width:700px){.row,.dyeRow,.signatureGrid,.quickActions{grid-template-columns:1fr}table{font-size:13px;min-width:650px}.card{overflow-x:auto}.auth-card{padding:18px}.logout{margin-left:0}header{height:auto;min-height:72px;flex-direction:row;align-items:center}.brandLeft{align-items:center}.siteLogo{width:46px;height:46px}.companyHeader{text-align:left;margin-left:0}.appTitle p{margin:6px 0 0}nav button,.btn{width:100%;padding:14px}.contactActions .btn{width:100%}.bellWrap{width:100%;order:12}.bellBtn{width:100%}.notificationPanel{left:0;right:auto;width:100%}.stockHeaderRow{flex-direction:column}section{padding-top:150px}.toastContainer{left:16px;right:16px;top:18px}.successToast{text-align:center}}
+    @media(max-width:700px){.mobileMenuBtn{width:42px;height:42px;flex-basis:42px}nav{width:min(82vw,260px);gap:3px;padding:10px 10px}nav:before{font-size:20px;padding:5px 8px 12px;margin-bottom:5px}nav button{padding:8px 10px!important;font-size:13px;line-height:1.05;border-radius:10px;min-height:0}nav button:before{width:22px!important;height:22px!important;flex-basis:22px!important}nav .logout{padding:9px 10px!important;margin-top:auto}nav .role-badge{padding:8px 8px!important;font-size:12px}}
     section button{appearance:none;min-height:36px;padding:8px 12px;border:1px solid #d4dadd;border-radius:8px;background:#f6f7f7;color:#36434a;font:600 13px/1.2 Arial,sans-serif;box-shadow:none;cursor:pointer;vertical-align:middle}
     section button:hover:not(:disabled){background:#eef1f2;border-color:#c5cdd1;color:#26343b}
     section button:active:not(:disabled){transform:translateY(1px)}
@@ -459,6 +437,70 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     .btn:not(.green):not(.danger):hover{background:#a8231b;border-color:#a8231b;color:#fff}
     .btn.green{background:#2f674f;color:#fff;border-color:#2f674f;box-shadow:none}
     .btn.danger,button.danger{background:#fbefec;color:#9f2b22;border:1px solid #e4c5bf;box-shadow:none}
+
+    /* Dashboard-only layout and chart styling */
+    #dashboard{--dash-ink:#0f172a;--dash-muted:#64748b;--dash-border:#dce3ed;--dash-blue:#2563eb;--dash-chart:#175da8;--dash-green:#15803d;--dash-amber:#d97706;--dash-purple:#7c3aed;display:none;max-width:1700px;margin:0 auto;padding:96px 24px 32px 72px;background:#f4f6fa;color:var(--dash-ink)}
+    #dashboard.active{display:block}
+    #dashboard .dashboardHead{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;margin:0 0 18px}
+    #dashboard .dashboardHead h2{font-size:31px;line-height:1.15;letter-spacing:-.035em;margin:0;color:var(--dash-ink)}
+    #dashboard .dashboardHead p{margin:6px 0 0;color:var(--dash-muted);font-size:14px}
+    #dashboard .dashboardHeadActions{display:flex;align-items:center;gap:10px;flex:0 0 auto}
+    #dashboard .monthPicker{width:156px;margin:0;padding:10px 12px;border:1px solid var(--dash-border);border-radius:10px;background:#fff;color:var(--dash-ink);font:600 14px Arial,sans-serif}
+    #dashboard .statGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin:0 0 16px}
+    #dashboard .stat{min-width:0;display:grid;grid-template-columns:58px minmax(0,1fr);align-items:center;gap:14px;padding:15px 17px 17px;border:1px solid var(--dash-border);border-bottom:3px solid var(--dash-accent,var(--dash-blue));border-radius:12px;background:#fff;box-shadow:none}
+    #dashboard .stat:after{display:none}
+    #dashboard .statIcon{width:56px;height:56px;display:grid;place-items:center;border-radius:50%;background:var(--dash-tint,#eff6ff);color:var(--dash-accent,var(--dash-blue))}
+    #dashboard .statIcon svg{width:30px;height:30px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    #dashboard .statCopy{min-width:0}
+    #dashboard .statCopy > span{display:block;color:var(--dash-muted);font-size:13px;font-weight:600;letter-spacing:0;text-transform:none}
+    #dashboard .stat b{display:block;overflow-wrap:anywhere;margin-top:6px;color:var(--dash-ink);font-size:clamp(20px,2vw,29px);font-weight:700;font-variant-numeric:tabular-nums;line-height:1.15}
+    #dashboard .stat:nth-child(1){--dash-accent:#2563eb;--dash-tint:#e8f1ff}
+    #dashboard .stat:nth-child(2){--dash-accent:#15803d;--dash-tint:#e8f7ed}
+    #dashboard .stat:nth-child(3){--dash-accent:#d97706;--dash-tint:#fff2e3}
+    #dashboard .stat:nth-child(4){--dash-accent:#7c3aed;--dash-tint:#f2eafe}
+    #dashboard .erpChartGrid{display:grid;grid-template-columns:1fr 1.05fr;gap:16px;margin:0 0 16px}
+    #dashboard .erpChart,#dashboard .dashPanel{min-width:0;padding:17px 18px;border:1px solid var(--dash-border);border-radius:12px;background:#fff;box-shadow:0 1px 2px #0f172a06}
+    #dashboard .erpChart h3,#dashboard .dashPanel h3{display:flex;align-items:center;gap:10px;margin:0 0 14px;color:var(--dash-ink);font-size:17px;line-height:1.3;font-weight:650;letter-spacing:-.02em}
+    #dashboard .panelIcon{width:22px;height:22px;flex:0 0 22px;color:#234b78}
+    #dashboard .panelIcon svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+    #dashboard .monthlyChart{width:100%;height:auto;display:block;overflow:visible}
+    #dashboard .monthlyChart text{font-family:Arial,sans-serif;fill:#475569;font-size:11px}
+    #dashboard .monthlyChart .axisLabel{fill:#64748b;font-size:10px}
+    #dashboard .monthlyChart .valueLabel{fill:#0f172a;font-weight:700;font-size:11px}
+    #dashboard .monthlyChart .gridLine{stroke:#e7ecf2;stroke-width:1}
+    #dashboard .monthlyChart .axisLine{stroke:#94a3b8;stroke-width:1}
+    #dashboard .monthlyChart .monthBar{fill:var(--dash-chart)}
+    #dashboard .chartEmpty{min-height:190px;display:grid;place-items:center;color:var(--dash-muted);font-size:13px}
+    #dashboard .colorBars{display:grid;gap:13px;padding:2px 0}
+    #dashboard .colorBarRow{display:grid;grid-template-columns:minmax(105px,145px) minmax(40px,1fr) minmax(58px,76px);align-items:center;gap:12px;font-size:13px}
+    #dashboard .colorBarName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#1e293b}
+    #dashboard .colorTrack,#dashboard .stockTrack{height:11px;overflow:hidden;border-radius:99px;background:#e5eaf1}
+    #dashboard .colorFill{height:100%;border-radius:inherit;background:var(--dash-chart)}
+    #dashboard .colorAmount{color:#1e293b;text-align:right;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+    #dashboard .operationalGrid{display:grid;grid-template-columns:1.12fr .92fr 1.24fr;gap:16px;margin-bottom:16px}
+    #dashboard .dashList{gap:7px}
+    #dashboard .dashItem{min-height:38px;align-items:center;padding:8px 11px;border:1px solid #e5eaf1;border-radius:8px;background:#f8fafc;color:#334155;font-size:13px}
+    #dashboard .dashItem b{color:#0f172a;font-variant-numeric:tabular-nums}
+    #dashboard #dashLastRecipe{margin:9px 0 0;padding:9px 11px;border:1px solid #cbdcf4;border-radius:8px;background:#eef5ff;color:#1e3a5f;font-size:13px;line-height:1.4}
+    #dashboard .livePill{display:inline-flex;align-items:center;gap:7px;padding:5px 9px;border-radius:99px;background:#e8f7ed;color:#166534;font-weight:700}
+    #dashboard .livePill:before{content:"";width:7px;height:7px;border-radius:50%;background:#15803d}
+    #dashboard .lowStockList{display:grid;gap:12px}
+    #dashboard .lowStockRow{display:grid;grid-template-columns:minmax(95px,145px) minmax(45px,1fr) minmax(62px,78px);align-items:center;gap:11px;font-size:13px}
+    #dashboard .lowStockName{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#334155}
+    #dashboard .stockFill{height:100%;border-radius:inherit;background:#d97706}
+    #dashboard .stockAmount{text-align:right;color:#1e293b;font-weight:650;white-space:nowrap;font-variant-numeric:tabular-nums}
+    #dashboard .stockEmpty{padding:13px 12px;border:1px solid #dcefe2;border-radius:8px;background:#f0f9f2;color:#166534;font-size:13px}
+    #dashboard .dashboardBottom{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+    #dashboard .pricingStatus{flex:1 1 480px;display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border:1px solid #a8d9b6;border-radius:10px;background:#e9f7ed;color:#14532d;font-size:13px;line-height:1.45}
+    #dashboard .pricingStatus.hasIssues{border-color:#f1ce8a;background:#fff7e8;color:#854d0e}
+    #dashboard .pricingStatus.critical{border-color:#efb2ae;background:#fff0ef;color:#9f211b}
+    #dashboard .pricingStatus .statusIcon{width:20px;height:20px;flex:0 0 20px}
+    #dashboard .pricingStatus svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    #dashboard .apkLink{flex:0 0 auto;color:#475569;text-decoration:none;font-size:12px;font-weight:600;padding:8px 10px;border:1px solid var(--dash-border);border-radius:8px;background:#fff}
+    #dashboard .apkLink:hover{color:#1d4ed8;border-color:#93b4e8;background:#f8fbff}
+    @media(max-width:1050px){#dashboard{padding-left:18px}#dashboard .statGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .operationalGrid{grid-template-columns:repeat(2,minmax(0,1fr))}#dashboard .operationalGrid .dashPanel:last-child{grid-column:1/-1}}
+    @media(max-width:760px){#dashboard{padding-top:136px;padding-right:14px;padding-bottom:28px;padding-left:14px}#dashboard .dashboardHead{align-items:flex-start}#dashboard .erpChartGrid{grid-template-columns:1fr}#dashboard .dashboardHeadActions{gap:6px}#dashboard .monthPicker{width:145px}#dashboard .dashboardHead h2{font-size:27px}}
+    @media(max-width:560px){#dashboard .dashboardHead{display:grid;grid-template-columns:1fr;gap:12px}#dashboard .dashboardHeadActions{justify-content:flex-start}#dashboard .statGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#dashboard .stat{grid-template-columns:40px minmax(0,1fr);gap:9px;padding:12px 10px 13px}#dashboard .statIcon{width:40px;height:40px}#dashboard .statIcon svg{width:23px;height:23px}#dashboard .statCopy > span{font-size:11px}#dashboard .stat b{font-size:19px}#dashboard .operationalGrid{grid-template-columns:1fr}#dashboard .operationalGrid .dashPanel:last-child{grid-column:auto}#dashboard .erpChart,#dashboard .dashPanel{padding:14px}#dashboard .colorBarRow{grid-template-columns:minmax(88px,112px) minmax(35px,1fr) minmax(55px,70px);gap:8px;font-size:12px}#dashboard .lowStockRow{grid-template-columns:minmax(85px,110px) minmax(35px,1fr) minmax(58px,68px);gap:8px;font-size:12px}#dashboard .dashboardBottom{align-items:stretch}#dashboard .pricingStatus{flex-basis:100%}#dashboard .apkLink{align-self:flex-start}}
   </style>
 </head>
 <body>
@@ -904,76 +946,63 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 </nav>
 
 <section id="dashboard" class="active">
-  <div class="dashboardHero">
+  <div class="dashboardHead">
     <div>
       <h2>Dashboard</h2>
-      <p>Live control panel for recipes, prices, programs, and cloud alerts.</p>
+      <p>Live control panel for recipes, prices, production and stock.</p>
     </div>
-    <div class="dashboardLogoBox">
-      <div>
-        <div class="dashboardCompany">MONICA TEXTILE MILLS</div>
-        <div class="dashboardAddress">F-238, Mandia Road, Pali, Rajasthan - 306401, India</div>
-      </div>
-      <img class="dashboardLogo" src="logo.svg" alt="Monica Textile Mills Logo">
+    <div class="dashboardHeadActions">
+      <input id="dashboardMonth" class="monthPicker" type="month" aria-label="Dashboard reporting month" onchange="renderDashboard()">
     </div>
   </div>
 
-  <div class="card">
-    <div class="statGrid">
-      <div class="stat"><span>Total Recipes</span><b id="dashRecipeCount">0</b></div>
-      <div class="stat"><span>Monthly Dye Cost</span><b id="dashMonthlyDyeCost">Rs. 0</b></div>
-      <div class="stat"><span>This Month Production</span><b id="dashMonthlyProduction">0</b></div>
-      <div class="stat"><span>Stock Value</span><b id="dashStockValue">Rs. 0</b></div>
+  <div class="statGrid" aria-label="Business summary">
+    <div class="stat"><span class="statIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 3h6M10 3v6.2L5.8 17a3 3 0 0 0 2.6 4.5h7.2a3 3 0 0 0 2.6-4.5L14 9.2V3M8 15h8"/></svg></span><div class="statCopy"><span>Total Recipes</span><b id="dashRecipeCount">0</b></div></div>
+    <div class="stat"><span class="statIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 4.5-9 4.5-9-4.5L12 3Z"/><path d="m3 12 9 4.5 9-4.5M3 16.5 12 21l9-4.5"/></svg></span><div class="statCopy"><span>Monthly Dye Cost</span><b id="dashMonthlyDyeCost">Rs. 0.00</b></div></div>
+    <div class="stat"><span class="statIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 19h18M5 19V7h14v12M8 7V4h8v3M8 10h8M8 13h8M8 16h8"/><path d="M3 10h2m14 0h2"/></svg></span><div class="statCopy"><span>This Month Production</span><b id="dashMonthlyProduction">0 THANS</b></div></div>
+    <div class="stat"><span class="statIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5v8l-9 5-9-5V8l9-5Z"/><path d="m3.5 8.2 8.5 4.7 8.5-4.7M12 13v8M7.5 5.5l9 5"/></svg></span><div class="statCopy"><span>Stock Value</span><b id="dashStockValue">Rs. 0.00</b></div></div>
+  </div>
+
+  <div class="erpChartGrid">
+    <div class="erpChart">
+      <h3><span class="panelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 19V9h4v10M10 19V4h4v15M16 19v-7h4v7"/><path d="M3 21h18"/></svg></span>Monthly Than Dyed Count</h3>
+      <div id="dashProgramChart"></div>
+    </div>
+    <div class="erpChart">
+      <h3><span class="panelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v3m9 6h-3m-6 9v-3m-9-6h3m9.4-6.4-2.1 2.1M6.7 17.3l2.1-2.1m8.5 2.1-2.1-2.1M6.7 6.7l2.1 2.1"/></svg></span>Most Used Colors</h3>
+      <div id="dashColorChart"></div>
     </div>
   </div>
 
-  <div class="card downloadAppCard">
-    <div>
-      <h3>Download MTM Android App</h3>
-      <p>Install the MTM app on your Android phone for quick access to Dye Recipe Manager.</p>
-    </div>
-    <a class="btn green" href="downloads/MTM.apk" download>Download APK</a>
-  </div>
-
-  <div class="dashboardGrid">
+  <div class="operationalGrid">
     <div class="dashPanel">
-      <h3>Today Overview</h3>
+      <h3><span class="panelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 3v4m10-4v4M3 10h18m-13 4h3m-3 3h3m3-3h3"/></svg></span>Today Overview</h3>
       <div class="dashList">
         <div class="dashItem"><span>Programs created today</span><b id="dashTodayPrograms">0</b></div>
         <div class="dashItem"><span>Process houses</span><b id="dashProcessHouseCount">0</b></div>
         <div class="dashItem"><span>Current login role</span><b id="dashRole">Viewer</b></div>
       </div>
-      <div id="dashLastRecipe" class="warningBox"></div>
+      <div id="dashLastRecipe"></div>
     </div>
 
     <div class="dashPanel">
-      <h3>ERP Status</h3>
+      <h3><span class="panelIcon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12 9 5 9-5m-18 5 9 5 9-5"/></svg></span>ERP Status</h3>
       <div class="dashList">
         <div class="dashItem"><span>Dye / Colors</span><b id="dashColorCount">0</b></div>
         <div class="dashItem"><span>Missing prices</span><b id="dashMissingCount">0</b></div>
-        <div class="dashItem"><span>Stock watch</span><b>Live</b></div>
+        <div class="dashItem"><span>Stock watch</span><b id="dashStockWatch">Unavailable</b></div>
       </div>
     </div>
-  </div>
 
-  <div class="erpChartGrid">
-    <div class="erpChart">
-      <h3>Monthly Than Dyed Count</h3>
-      <div id="dashProgramChart"></div>
-    </div>
-    <div class="erpChart">
-      <h3>Most Used Colors</h3>
-      <div id="dashColorChart"></div>
-    </div>
-    <div class="erpChart">
-      <h3>Low Stock Summary</h3>
+    <div class="dashPanel">
+      <h3><span class="panelIcon" aria-hidden="true" style="color:#d97706"><svg viewBox="0 0 24 24"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg></span>Low Stock Summary</h3>
       <div id="dashLowStockChart"></div>
     </div>
   </div>
 
-  <div class="dashboardGrid">
-    <div id="dashMissingPrices" class="warningBox"></div>
-    <div id="dashLowPrices" class="warningBox dangerBox"></div>
+  <div class="dashboardBottom">
+    <div id="dashPricingStatus" class="pricingStatus" role="status" aria-live="polite"></div>
+    <a class="apkLink" href="downloads/MTM.apk" download>Download MTM Android app</a>
   </div>
 </section>
 
@@ -1624,49 +1653,7 @@ function isLoggedIn(){
 }
 
 function isTrialUser(){
-  return !!trialLoginActive || currentUser?.id === "trial-master";
-}
-
-async function startTrialLogin(mode){
-  trialLoginActive = true;
-  currentManagerMode = mode || "dyeing";
-  currentUser = {
-    id: "trial-master",
-    email: "trial",
-    user_metadata: { role: "viewer" },
-    app_metadata: { role: "viewer" },
-    isTrial: true
-  };
-  currentRole = "trial";
-  if(currentManagerMode === "sales" || currentManagerMode === "staff" || currentManagerMode === "agent"){
-    showSalesWorkspace(currentManagerMode);
-  }else{
-    await showDashboard();
-  }
-  resetInactivityTimer();
-}
-
-function isTrialCredentials(username, password){
-  return String(username || "").trim().toUpperCase() === "TRIAL" && String(password || "").trim().toUpperCase() === "TRIAL";
-}
-
-function isSalesAdminCredentials(username, password){
-  return String(username || "").trim().toUpperCase() === "GARVIT" && String(password || "").trim() === "GARVIT1519";
-}
-
-function startSalesAdminLogin(){
-  trialLoginActive = false;
-  currentManagerMode = "sales";
-  currentUser = {
-    id: "sales-admin-garvit",
-    email: "GARVIT",
-    user_metadata: { role: "admin", module: "sales" },
-    app_metadata: { role: "admin", module: "sales" },
-    isSalesLocalAdmin: true
-  };
-  currentRole = "admin";
-  showSalesWorkspace("sales");
-  resetInactivityTimer();
+  return false;
 }
 
 function requireLogin(){
@@ -2139,11 +2126,6 @@ async function loginUser(){
   let email = document.getElementById("loginEmail").value.trim();
   let password = document.getElementById("loginPassword").value;
 
-  if(isTrialCredentials(email, password)){
-    await startTrialLogin("dyeing");
-    return;
-  }
-
   if(!supabaseClient){
     showLoginError("Supabase is not connected. Please check your internet connection.");
     return;
@@ -2178,11 +2160,6 @@ async function loginSalesUser(){
   currentManagerMode = "sales";
   let email = document.getElementById("salesLoginEmail").value.trim();
   let password = document.getElementById("salesLoginPassword").value;
-
-  if(isTrialCredentials(email, password)){
-    await startTrialLogin("sales");
-    return;
-  }
 
   if(!supabaseClient){
     showSalesLoginError("Supabase is not connected. Please check your internet connection.");
@@ -2224,11 +2201,6 @@ async function loginStaffUser(){
   let email = document.getElementById("staffLoginEmail").value.trim();
   let password = document.getElementById("staffLoginPassword").value;
 
-  if(isTrialCredentials(email, password)){
-    await startTrialLogin("staff");
-    return;
-  }
-
   if(!supabaseClient){
     showStaffLoginError("Supabase is not connected. Please check your internet connection.");
     return;
@@ -2260,11 +2232,6 @@ async function loginAgentUser(){
   currentManagerMode = "agent";
   let email = document.getElementById("agentLoginEmail").value.trim();
   let password = document.getElementById("agentLoginPassword").value;
-
-  if(isTrialCredentials(email, password)){
-    await startTrialLogin("agent");
-    return;
-  }
 
   if(!supabaseClient){
     showAgentLoginError("Supabase is not connected. Please check your internet connection.");
@@ -2396,16 +2363,6 @@ async function resolveSalesLoginIdentifier(loginValue){
 }
 
 async function loadSalesUserRole(){
-  if(isTrialUser()){
-    salesProfile = {role:"trial", username:"TRIAL", fullName:"Trial"};
-    currentRole = "trial";
-    return;
-  }
-  if(currentUser?.isSalesLocalAdmin){
-    salesProfile = {role:"admin", username:"GARVIT", fullName:"Garvit"};
-    currentRole = "admin";
-    return;
-  }
   salesProfile = null;
   currentRole = "staff";
   if(!supabaseClient || !currentUser?.id) return;
@@ -9664,28 +9621,76 @@ function exportStockExcel(){
   XLSX.writeFile(workbook, "chemical-stock.xlsx");
 }
 
-function renderBarRows(items){
-  if(!items || !items.length) return `<p class="muted">No data available yet.</p>`;
-  let max = Math.max(...items.map(item => Number(item.value) || 0), 1);
-  return items.map(item => {
-    let percent = Math.max(4, Math.round(((Number(item.value) || 0) / max) * 100));
-    return `
-      <div class="barRow">
-        <span>${item.label}</span>
-        <div class="barTrack"><div class="barFill" style="width:${percent}%"></div></div>
-        <b>${item.display ?? item.value}</b>
-      </div>
-    `;
+function formatDashboardMoney(value){
+  return "Rs. " + (Number(value) || 0).toLocaleString("en-IN", {minimumFractionDigits:2, maximumFractionDigits:2});
+}
+
+function getMonthKeyRelative(monthKey, offset){
+  let [year, month] = String(monthKey || "").split("-").map(Number);
+  if(!year || !month) return getMonthKeyOffset(offset);
+  let date = new Date(year, month - 1 + offset, 1);
+  return date.getFullYear() + "-" + String(date.getMonth() + 1).padStart(2, "0");
+}
+
+function renderMonthlyProductionChart(items){
+  if(!items.length) return `<div class="chartEmpty">No production data available for this period.</div>`;
+  const width = 640, height = 220, left = 42, right = 12, top = 18, bottom = 34;
+  const plotWidth = width - left - right, plotHeight = height - top - bottom;
+  const actualMax = Math.max(...items.map(item => Number(item.value) || 0), 0);
+  const roughStep = actualMax > 0 ? actualMax / 4 : 1;
+  const magnitude = Math.pow(10, Math.floor(Math.log10(roughStep)));
+  const step = Math.max(1, Math.ceil(roughStep / magnitude) * magnitude);
+  const chartMax = actualMax > 0 ? step * 4 : 4;
+  const grid = Array.from({length:5}, (_, i) => {
+    const value = chartMax - i * (chartMax / 4);
+    const y = top + i * (plotHeight / 4);
+    return `<line class="gridLine" x1="${left}" y1="${y}" x2="${width-right}" y2="${y}"/><text x="${left-8}" y="${y+4}" text-anchor="end">${Math.round(value).toLocaleString("en-IN")}</text>`;
   }).join("");
+  const band = plotWidth / items.length;
+  const barWidth = Math.min(58, band * .48);
+  const bars = items.map((item, index) => {
+    const value = Math.max(0, Number(item.value) || 0);
+    const x = left + band * index + (band - barWidth) / 2;
+    const barHeight = value > 0 ? Math.max(1, (value / chartMax) * plotHeight) : 0;
+    const y = top + plotHeight - barHeight;
+    const monthTitle = escapeProgramPrintText(item.fullLabel);
+    const valueText = value.toLocaleString("en-IN");
+    return `${value > 0 ? `<rect class="monthBar" x="${x}" y="${y}" width="${barWidth}" height="${barHeight}" rx="5"><title>${monthTitle}: ${valueText} thans</title></rect>` : ""}<text class="valueLabel" x="${x+barWidth/2}" y="${Math.max(top+11,y-6)}" text-anchor="middle">${valueText}</text><text x="${x+barWidth/2}" y="${height-10}" text-anchor="middle">${escapeProgramPrintText(item.label)}</text>`;
+  }).join("");
+  return `<svg class="monthlyChart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Monthly than dyed count for the last six months"><text class="axisLabel" transform="translate(12 ${top+plotHeight/2}) rotate(-90)" text-anchor="middle">Thans</text>${grid}<line class="axisLine" x1="${left}" y1="${top+plotHeight}" x2="${width-right}" y2="${top+plotHeight}"/>${bars}</svg>`;
+}
+
+function renderColorUsageBars(items){
+  if(!items.length) return `<div class="chartEmpty">No color consumption recorded for this month.</div>`;
+  const max = Math.max(...items.map(item => Number(item.value) || 0), 1);
+  return `<div class="colorBars">${items.map(item => {
+    const percent = Math.max(0, Math.min(100, (Number(item.value) || 0) / max * 100));
+    const label = escapeProgramPrintText(item.label);
+    return `<div class="colorBarRow" title="${label}: ${escapeProgramPrintText(item.display)}"><span class="colorBarName">${label}</span><div class="colorTrack"><div class="colorFill" style="width:${percent}%"></div></div><span class="colorAmount">${escapeProgramPrintText(item.display)}</span></div>`;
+  }).join("")}</div>`;
+}
+
+function renderLowStockRows(rows){
+  if(!rows.length) return `<div class="stockEmpty">No dyes are below the ${formatGrams(LOW_STOCK_THRESHOLD_GRAMS)} low-stock threshold.</div>`;
+  return `<div class="lowStockList">${rows.slice(0, 5).map(row => {
+    const percent = Math.max(0, Math.min(100, (Number(row.balance) || 0) / LOW_STOCK_THRESHOLD_GRAMS * 100));
+    const name = escapeProgramPrintText(row.name);
+    const amount = escapeProgramPrintText(formatGrams(row.balance));
+    return `<div class="lowStockRow" title="${name}: ${amount}; threshold ${formatGrams(LOW_STOCK_THRESHOLD_GRAMS)}"><span class="lowStockName">${name}</span><div class="stockTrack"><div class="stockFill" style="width:${percent}%"></div></div><span class="stockAmount">${amount}</span></div>`;
+  }).join("")}</div>`;
 }
 
 function renderDashboard(){
   let missing = getAllMissingPriceNames();
   let lowPrices = getLowPriceColors();
   let stockRows = getStockRows();
-  let lowStockRows = getLowStockRows(stockRows);
+  let lowStockRows = getLowStockRows(stockRows).sort((a, b) => (Number(a.balance) || 0) - (Number(b.balance) || 0));
   let lastRecipe = recipes[recipes.length - 1];
-  let currentMonth = getMonthKeyFromDateValue(new Date());
+  let monthInput = document.getElementById("dashboardMonth");
+  let now = new Date();
+  let actualCurrentMonth = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0");
+  if(monthInput && !monthInput.value) monthInput.value = actualCurrentMonth;
+  let currentMonth = monthInput?.value || actualCurrentMonth;
   let todayKey = new Date().toDateString();
   let todayPrograms = programs.filter(program => {
     let dateValue = program.created_at || program.createdAt || program.programDate || program.date;
@@ -9713,12 +9718,11 @@ function renderDashboard(){
   let colorCount = document.getElementById("dashColorCount");
   let programCount = document.getElementById("dashProgramCount");
   let missingCount = document.getElementById("dashMissingCount");
+  let stockWatch = document.getElementById("dashStockWatch");
   let todayProgramCount = document.getElementById("dashTodayPrograms");
   let processHouseCount = document.getElementById("dashProcessHouseCount");
   let roleValue = document.getElementById("dashRole");
   let lastBox = document.getElementById("dashLastRecipe");
-  let missingBox = document.getElementById("dashMissingPrices");
-  let lowBox = document.getElementById("dashLowPrices");
   let stockItemCount = document.getElementById("dashStockItemCount");
   let lowStockCount = document.getElementById("dashLowStockCount");
   let monthlyDyeCostEl = document.getElementById("dashMonthlyDyeCost");
@@ -9730,68 +9734,64 @@ function renderDashboard(){
   if(colorCount) colorCount.textContent = colors.length;
   if(programCount) programCount.textContent = programs.length;
   if(missingCount) missingCount.textContent = missing.length;
+  if(stockWatch){
+    const isActive = !!(supabaseClient && currentUser);
+    stockWatch.textContent = isActive ? "Live" : "Unavailable";
+    stockWatch.classList.toggle("livePill", isActive);
+  }
   if(todayProgramCount) todayProgramCount.textContent = todayPrograms;
   if(processHouseCount) processHouseCount.textContent = processHouses.length;
   if(roleValue) roleValue.textContent = currentRole === "admin" ? "Admin" : "Viewer";
   if(stockItemCount) stockItemCount.textContent = stockRows.length;
   if(lowStockCount) lowStockCount.textContent = lowStockRows.length;
-  if(monthlyDyeCostEl) monthlyDyeCostEl.textContent = formatMoney(monthlyDyeCost);
+  if(monthlyDyeCostEl) monthlyDyeCostEl.textContent = formatDashboardMoney(monthlyDyeCost);
   if(monthlyProductionEl) monthlyProductionEl.textContent = monthlyPrograms.reduce((sum, program) => sum + getProgramThanDyedCount(program), 0) + " THANS";
   if(pendingProgramsEl) pendingProgramsEl.textContent = pendingPrograms;
-  if(stockValueEl) stockValueEl.textContent = formatMoney(stockValue);
+  if(stockValueEl) stockValueEl.textContent = formatDashboardMoney(stockValue);
 
   let programChart = document.getElementById("dashProgramChart");
   let colorChart = document.getElementById("dashColorChart");
-  let costChart = document.getElementById("dashCostChart");
   let lowStockChart = document.getElementById("dashLowStockChart");
   if(programChart){
     let monthItems = Array.from({length:6}).map((_, index) => {
-      let key = getMonthKeyOffset(index - 5);
+      let key = getMonthKeyRelative(currentMonth, index - 5);
       let value = programs
         .filter(program => isDateInMonth(getProgramDateValue(program), key))
         .reduce((sum, program) => sum + getProgramThanDyedCount(program), 0);
-      return {label:key, value, display:value + " Thans"};
+      let [year, month] = key.split("-").map(Number);
+      let date = new Date(year, month - 1, 1);
+      let label = date.toLocaleDateString("en-US", {month:"short"}) + "-" + String(year).slice(-2);
+      return {label, fullLabel:date.toLocaleDateString("en-US", {month:"long", year:"numeric"}), value};
     });
-    programChart.innerHTML = renderBarRows(monthItems);
+    programChart.innerHTML = renderMonthlyProductionChart(monthItems);
   }
   if(colorChart){
-    colorChart.innerHTML = renderBarRows(Object.entries(usageMap)
+    colorChart.innerHTML = renderColorUsageBars(Object.entries(usageMap)
       .map(([label, value]) => ({label, value, display:formatGrams(value)}))
       .sort((a,b) => b.value - a.value)
       .slice(0, 6));
   }
-  if(costChart){
-    let costItems = Array.from({length:6}).map((_, index) => {
-      let key = getMonthKeyOffset(index - 5);
-      let value = programs.filter(program => isDateInMonth(getProgramDateValue(program), key)).reduce((sum, program) => sum + getProgramDyeCost(program), 0);
-      return {label:key, value, display:formatMoney(value)};
-    });
-    costChart.innerHTML = renderBarRows(costItems);
-  }
   if(lowStockChart){
-    lowStockChart.innerHTML = renderBarRows(lowStockRows.slice(0, 6).map(row => ({label:row.name, value:row.balance, display:formatGrams(row.balance)})));
+    lowStockChart.innerHTML = renderLowStockRows(lowStockRows);
   }
 
   if(lastBox){
     lastBox.innerHTML = lastRecipe
-      ? `<b>Last Recipe:</b> ${lastRecipe.recipeNo || ""} - ${lastRecipe.colorName || ""}, Batch Thans: ${lastRecipe.recipeThans || ""}`
+      ? `<b>Last Recipe:</b> ${escapeProgramPrintText(lastRecipe.recipeNo || "")} - ${escapeProgramPrintText(lastRecipe.colorName || "")}, Batch Thans: ${escapeProgramPrintText(lastRecipe.recipeThans || "")}`
       : "No recipes saved yet.";
   }
 
-  if(missingBox){
-    let missingText = missing.slice(0, 14).join(", ");
-    if(missing.length > 14) missingText += ` and ${missing.length - 14} more`;
-    missingBox.innerHTML = missing.length
-      ? `<b>Missing Price Alerts:</b> ${missingText}`
-      : "<b>Missing Price Alerts:</b> All recipe dyes have prices.";
-  }
-
-  if(lowBox){
-    let lowText = lowPrices.slice(0, 14).join(", ");
-    if(lowPrices.length > 14) lowText += ` and ${lowPrices.length - 14} more`;
-    lowBox.innerHTML = lowPrices.length
-      ? `<b>Zero / Low Price Alerts:</b> ${lowText}`
-      : "<b>Zero / Low Price Alerts:</b> No zero-rate dyes found.";
+  let pricingStatus = document.getElementById("dashPricingStatus");
+  if(pricingStatus){
+    const issues = [];
+    if(missing.length) issues.push(`<b>${missing.length} missing price${missing.length === 1 ? "" : "s"}:</b> ${escapeProgramPrintText(missing.slice(0, 5).join(", "))}${missing.length > 5 ? ` and ${missing.length - 5} more` : ""}`);
+    if(lowPrices.length) issues.push(`<b>${lowPrices.length} zero-rate dye${lowPrices.length === 1 ? "" : "s"}:</b> ${escapeProgramPrintText(lowPrices.slice(0, 5).join(", "))}${lowPrices.length > 5 ? ` and ${lowPrices.length - 5} more` : ""}`);
+    const icon = issues.length
+      ? `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 2.8 19a1.4 1.4 0 0 0 1.2 2h16a1.4 1.4 0 0 0 1.2-2L12 3Z"/><path d="M12 9v5m0 3h.01"/></svg>`
+      : `<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 2.5 2.5L16.5 9"/></svg>`;
+    pricingStatus.classList.toggle("hasIssues", issues.length > 0);
+    pricingStatus.classList.toggle("critical", missing.length > 0);
+    pricingStatus.innerHTML = `<span class="statusIcon">${icon}</span><span>${issues.length ? issues.join(" · ") : `<b>Pricing Status:</b> All recipe dyes have prices and no zero-rate dyes found.`}</span>`;
   }
 }
 
