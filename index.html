@@ -8496,20 +8496,20 @@ async function exportProgramPdf(index, options={}){
         <style>
           *{box-sizing:border-box}
           body{font-family:Arial,sans-serif;padding:20px;color:#17212b}
-          .printHeader{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(245px,.9fr);align-items:center;gap:24px;border-bottom:1px solid #aeb8c2;margin-bottom:14px;padding:0 0 14px}
+          .printHeader{display:grid;grid-template-columns:minmax(0,1fr) minmax(270px,.95fr);align-items:center;gap:28px;border-bottom:1px solid #aeb8c2;margin-bottom:14px;padding:0 0 14px}
           .printBrand{display:grid;grid-template-columns:88px minmax(0,1fr);column-gap:16px;align-items:center;min-width:0}
           .printBrandCopy{min-width:0}
           .printLogo{display:block;width:88px;height:52px;object-fit:contain;grid-column:1;grid-row:1}
           .miniLogo{align-items:center;justify-content:center;width:72px;height:48px;border:1px solid #d4dce2;color:#ba271e;font-weight:700;font-size:18px;grid-column:1;grid-row:1}
           .printBrand h1{margin:0 0 6px;color:#17212b;font-size:18px;line-height:1.2;letter-spacing:.02em}
           .printBrand p{margin:0;color:#52616d;font-size:10.5px;line-height:1.45}
-          .programMeta{min-width:0;padding:11px 14px;border:1px solid #d9e0e5;border-left:3px solid #ba271e;background:#f6f7f8}
-          .programMeta h2{margin:0 0 7px;color:#17212b;font-size:15px;line-height:1.3;overflow-wrap:anywhere}
-          .programMetaList{display:grid;gap:4px;margin:0}
-          .programMetaList>div{display:grid;grid-template-columns:86px minmax(0,1fr);gap:8px;align-items:start;font-size:10px;line-height:1.3}
-          .programMetaList dt{color:#65727c}
-          .programMetaList dd{margin:0;color:#26343e;font-weight:600;overflow-wrap:anywhere}
-          .programStatus{display:inline-block;padding:2px 7px;border-radius:10px;background:#e7ecef;color:#26343e;font-size:9px;font-weight:700}
+          .programMeta{min-width:0;padding:14px 16px;border:1px solid #d9e0e5;border-left:3px solid #ba271e;background:#f6f7f8}
+          .programMeta h2{margin:0 0 9px;color:#17212b;font-size:16px;line-height:1.3;overflow-wrap:anywhere}
+          .programMetaList{display:grid;gap:6px;margin:0}
+          .programMetaList>div{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;align-items:start;font-size:10.5px;line-height:1.35}
+          .programMetaList dt{color:#52616d;font-weight:600}
+          .programMetaList dd{margin:0;color:#26343e;font-size:10.5px;font-weight:600;overflow-wrap:anywhere}
+          .programStatus{display:inline-block;padding:2px 8px;border-radius:10px;background:#e7ecef;color:#26343e;font-size:9.5px;font-weight:700}
           .recipePrintBlock{break-inside:avoid;page-break-inside:avoid;margin-bottom:8px}
           table{width:100%;border-collapse:collapse;margin:5px 0 10px;page-break-inside:avoid;break-inside:avoid}
           tr{page-break-inside:avoid;break-inside:avoid}
