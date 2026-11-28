@@ -8366,6 +8366,62 @@ function getProgramRecipeRows(recipe){
   return rows;
 }
 
+function getProgramChemicalTotals(program, requiredThans){
+  let totals = new Map();
+  let convertedRecipes = resolveProgramRecipes(program).map(recipe => convertRecipeForPdf(recipe, requiredThans));
+
+  convertedRecipes.forEach(recipe => {
+    (recipe.dyes || []).forEach(dye => {
+      let name = normalizeName(dye.name);
+      let grams = Number(dye.qty) || 0;
+      if(!name || grams <= 0) return;
+      totals.set(name, (totals.get(name) || 0) + grams);
+    });
+  });
+
+  return Array.from(totals, ([name, grams]) => ({name, grams}))
+    .sort((a, b) => a.name.localeCompare(b.name));
+}
+
+function escapeProgramPrintText(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#39;"
+  })[char]);
+}
+
+function renderProgramChemicalSummary(program, requiredThans){
+  let totals = getProgramChemicalTotals(program, requiredThans);
+  let totalGrams = totals.reduce((sum, item) => sum + item.grams, 0);
+  let formatKg = grams => (Number(grams || 0) / 1000).toLocaleString("en-IN", {
+    minimumFractionDigits: 2,
+    maximumFractionDigits: 2
+  });
+  let rows = totals.length
+    ? totals.map(item => `
+        <tr>
+          <td>${escapeProgramPrintText(item.name)}</td>
+          <td>${formatKg(item.grams)} kg</td>
+        </tr>`).join("")
+    : `<tr><td colspan="2">No dye chemicals recorded for this program</td></tr>`;
+
+  return `
+    <div class="programSummaryPage">
+      <h2>Program Color Usage Summary</h2>
+      <p><b>Program:</b> ${escapeProgramPrintText(program.programNo || "")} - ${escapeProgramPrintText(program.programName || "Dyeing / Process House")}</p>
+      <p><b>Batch thans:</b> ${escapeProgramPrintText(requiredThans)}</p>
+      <table class="programUsageSummaryTable">
+        <thead><tr><th>Color / Chemical</th><th>Used Total</th></tr></thead>
+        <tbody>${rows}</tbody>
+        ${totals.length ? `<tfoot><tr><th>Total of all dyes</th><th>${formatKg(totalGrams)} kg</th></tr></tfoot>` : ""}
+      </table>
+    </div>
+  `;
+}
+
 function renderProgramHtml(program, requiredThans){
   let convertedRecipes = resolveProgramRecipes(program).map(r => convertRecipeForPdf(r, requiredThans));
   let recipesHtml = convertedRecipes.map(r => {
@@ -8404,6 +8460,7 @@ function renderProgramHtml(program, requiredThans){
       <div class="signatureBox">Checked By</div>
       <div class="signatureBox">Signature</div>
     </div>
+    ${renderProgramChemicalSummary(program, requiredThans)}
   `;
 }
 
@@ -8449,9 +8506,15 @@ async function exportProgramPdf(index, options={}){
           h2,h3{margin:5px 0 4px}
           .signatureGrid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:18px}
           .signatureBox{border-top:1px solid #111;text-align:center;padding-top:8px}
+          .programSummaryPage h2{margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid #111}
+          .programSummaryPage p{margin:5px 0}
+          .programUsageSummaryTable{margin-top:14px}
+          .programUsageSummaryTable td:last-child,.programUsageSummaryTable th:last-child{text-align:right;white-space:nowrap}
+          .programUsageSummaryTable tfoot th{border-top:2px solid #555;background:#eef2f7}
           .printAction{display:block;margin:22px auto 12px;padding:12px 20px;border:0;border-radius:999px;background:#0f766e;color:white;font-weight:bold;font-size:15px;box-shadow:0 8px 20px #0f766e44;text-decoration:none;text-align:center;width:max-content}
           @media print{
             button,.printAction{display:none!important}
+            .programSummaryPage{break-before:page;page-break-before:always;break-inside:auto;page-break-inside:auto}
             @page{margin:12mm}
             body{padding:0}
           }
