@@ -7198,7 +7198,8 @@ function renderRecipeBuilderPanel(targetId, dyeType, query){
   if(!target) return;
   const filtered = colors
     .filter(color => dyeType === "COTTON" ? getDyeColorType(color.name) === "COTTON" : getDyeColorType(color.name) !== "COTTON")
-    .filter(color => String(color.name || "").toLocaleLowerCase().includes(query));
+    .filter(color => String(color.name || "").toLocaleLowerCase().includes(query))
+    .sort((a,b) => String(a.name || "").localeCompare(String(b.name || "")));
 
   target.innerHTML = filtered.map(color => {
     const name = String(color.name || "").trim().toUpperCase();
@@ -7207,7 +7208,7 @@ function renderRecipeBuilderPanel(targetId, dyeType, query){
     return `<div class="builderTile">
       <div class="builderSwatch" style="background:${recipeBuilderSwatch(name)}" aria-hidden="true"></div>
       <div class="builderTileName" title="${safeName}">${safeName}</div>
-      <button type="button" class="${added ? "builderAdded" : ""}" onclick="${added ? "removeRecipeBuilderDye" : "addRecipeBuilderDye"}('${safeName}')">${added ? "Added" : "Add Dye"}</button>
+      <button type="button" class="btn ${added ? "builderAdded" : ""}" onclick="${added ? "removeRecipeBuilderDye" : "addRecipeBuilderDye"}('${safeName}')">${added ? "Added" : "Add Dye"}</button>
     </div>`;
   }).join("") || `<p class="muted">No ${dyeType === "COTTON" ? "Cotton" : "Polyester"} colors match this search.</p>`;
 }
