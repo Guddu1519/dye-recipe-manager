@@ -367,19 +367,21 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     nav button.active{background:#fbefec;color:#9f2b22;box-shadow:inset 3px 0 0 #ba271e}
     nav button:not(.logout):before{content:"";display:inline-block;width:22px;height:22px;border-radius:5px;background-color:transparent;background-position:center;background-repeat:no-repeat;background-size:20px 20px;box-shadow:none;flex:0 0 22px}
     nav button.active:not(.logout):before{background-color:transparent;box-shadow:none}
-    nav button:nth-of-type(1):before{background-image:url("logos/dashboard.png")}
-    nav button:nth-of-type(2):before{background-image:url("logos/recipe-master.png")}
-    nav button:nth-of-type(3):before{background-image:url("logos/batch-costing.png")}
-    nav button:nth-of-type(4):before{background-image:url("logos/recipe-compare.png")}
-    nav button:nth-of-type(5):before{background-image:url("logos/price-master.png")}
-    nav button:nth-of-type(6):before{background-image:url("logos/progam-management.png")}
-    nav button:nth-of-type(7):before{background-image:url("logos/process-house.png")}
-    nav button:nth-of-type(8):before{background-image:url("logos/stock-master.png")}
-    nav button:nth-of-type(9):before{background-image:url("logos/contact-us.png")}
-    nav button:nth-of-type(10):before{background-image:url("logos/settings-backup.png")}
-    nav button:nth-of-type(11):before{background-image:url("logos/reports.png")}
-    nav button:nth-of-type(12):before{background-image:url("logos/activity-logs.png")}
-    nav button:nth-of-type(13):before{background-image:url("logos/refresh-cloud-data.png" )}
+    #navDashboardBtn:before{background-image:url("logos/dashboard.png")}
+    #navRecipeMasterBtn:before{background-image:url("logos/recipe-master.png")}
+    #navRecipeBuilderBtn:before{background-image:url("logos/recipe-master.png")}
+    #navBatchCostingBtn:before{background-image:url("logos/batch-costing.png")}
+    #navRecipeCompareBtn:before{background-image:url("logos/recipe-compare.png")}
+    #navPriceMasterBtn:before{background-image:url("logos/price-master.png")}
+    #navProgramBtn:before{background-image:url("logos/progam-management.png")}
+    #navProcessHouseBtn:before{background-image:url("logos/process-house.png")}
+    #navStockMasterBtn:before{background-image:url("logos/stock-master.png")}
+    #navContactBtn:before{background-image:url("logos/contact-us.png")}
+    #navSettingsBtn:before{background-image:url("logos/settings-backup.png")}
+    #navReportsBtn:before{background-image:url("logos/reports.png")}
+    #navActivityLogsBtn:before{background-image:url("logos/activity-logs.png")}
+    #refreshCloudBtn:before{background-image:url("logos/refresh-cloud-data.png")}
+    #shortcutManagerNavBtn:before{background-image:url("logos/shortcut-manager.svg")}
     .role-badge,.logout{width:100%;margin-left:0;box-sizing:border-box;text-align:center;justify-content:center}
     nav .logout{margin-top:auto;padding:10px 12px;background:#fff5f3;color:#a52b22;border:1px solid #edceca;border-radius:8px;font-weight:700}
     nav .logout:hover{background:#fce9e6;color:#8f2119}
@@ -446,6 +448,8 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     #shortcutForm{display:none}
     #shortcutForm.active{display:block}
     .shortcutCodeBadge{display:inline-block;padding:4px 8px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;color:#17243a;font-weight:700;letter-spacing:.04em}
+    .shortcutSaveSpinner{display:inline-block;width:13px;height:13px;margin-right:7px;vertical-align:-2px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:shortcutSpin .7s linear infinite}
+    @keyframes shortcutSpin{to{transform:rotate(360deg)}}
     #recipeBuilder .builderIntro{margin:0 0 12px;color:#64748b;font-size:13px}
     #recipeBuilder .builderMetaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
     #recipeBuilder .builderPickerGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -951,21 +955,21 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     <img src="logo.svg" alt="Monica Textile Mills">
     <span>Dyeing Manager</span>
   </div>
-  <button style="order:1" class="active" onclick="showTab('dashboard',this)">Dashboard</button>
-  <button style="order:2" onclick="showTab('recipe',this)">Recipe Master</button>
-  <button style="order:2.5" onclick="showTab('recipeBuilder',this)">Recipe Builder</button>
-  <button style="order:3" onclick="showTab('costing',this)">Batch Costing</button>
-  <button style="order:4" onclick="showTab('recipeCompare',this)">Recipe Compare</button>
-  <button style="order:5" onclick="showTab('price',this)">Price Master</button>
-  <button style="order:6" onclick="showTab('program',this)">Program Management</button>
-  <button style="order:7" onclick="showTab('customers',this)">Process House</button>
-  <button style="order:8" onclick="showTab('stock',this)">Stock Master</button>
-  <button style="order:9" onclick="showTab('contact',this)">Contact Us</button>
-  <button style="order:10" onclick="showTab('importExport',this)">Settings / Backup</button>
-  <button style="order:11" onclick="showTab('reports',this)">Reports</button>
-  <button style="order:12" onclick="showTab('history',this)">Activity Logs</button>
+  <button id="navDashboardBtn" style="order:1" class="active" onclick="showTab('dashboard',this)">Dashboard</button>
+  <button id="navRecipeMasterBtn" style="order:2" onclick="showTab('recipe',this)">Recipe Master</button>
+  <button id="navRecipeBuilderBtn" style="order:2.5" onclick="showTab('recipeBuilder',this)">Recipe Builder</button>
+  <button id="navBatchCostingBtn" style="order:3" onclick="showTab('costing',this)">Batch Costing</button>
+  <button id="navRecipeCompareBtn" style="order:4" onclick="showTab('recipeCompare',this)">Recipe Compare</button>
+  <button id="navPriceMasterBtn" style="order:5" onclick="showTab('price',this)">Price Master</button>
+  <button id="navProgramBtn" style="order:6" onclick="showTab('program',this)">Program Management</button>
+  <button id="navProcessHouseBtn" style="order:7" onclick="showTab('customers',this)">Process House</button>
+  <button id="navStockMasterBtn" style="order:8" onclick="showTab('stock',this)">Stock Master</button>
+  <button id="navContactBtn" style="order:9" onclick="showTab('contact',this)">Contact Us</button>
+  <button id="navSettingsBtn" style="order:10" onclick="showTab('importExport',this)">Settings / Backup</button>
+  <button id="navReportsBtn" style="order:11" onclick="showTab('reports',this)">Reports</button>
+  <button id="navActivityLogsBtn" style="order:12" onclick="showTab('history',this)">Activity Logs</button>
   <button id="refreshCloudBtn" style="order:13" onclick="refreshCloudData(this)">Refresh Cloud Data</button>
-  <button style="order:2.7" onclick="showTab('shortcuts',this)">Shortcut Manager</button>
+  <button id="shortcutManagerNavBtn" style="order:2.7" onclick="showTab('shortcuts',this)">Shortcut Manager</button>
   <input type="file" id="importFile" style="display:none" onchange="importData(event)">
 
 <input type="file"
@@ -1570,8 +1574,8 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
       <input id="shortcutCodeInput" type="text" maxlength="24" autocomplete="off" placeholder="Shortcut code, such as BRO or 3G" aria-label="Shortcut code">
     </div>
     <div class="exportBar">
-      <button class="btn green" onclick="saveColorShortcut()">Save Shortcut</button>
-      <button class="btn" onclick="cancelColorShortcutEdit()">Cancel</button>
+      <button class="btn green shortcutSaveButton" onclick="saveColorShortcut()">Save Shortcut</button>
+      <button id="shortcutCancelBtn" class="btn" onclick="cancelColorShortcutEdit()">Cancel</button>
     </div>
   </div>
   <div class="card">
@@ -1606,6 +1610,7 @@ let recipes = [];
 let multiCostSelectedRecipeNos = new Set();
 let recipeBuilderSelectedDyes = new Map();
 let colorShortcuts = [];
+let shortcutSaveInProgress = false;
 let programs = [];
 let auditLogs = [];
 let recipeVersions = [];
@@ -10680,8 +10685,25 @@ function editColorShortcut(index){
   document.getElementById("shortcutCodeInput").focus();
 }
 
+function setShortcutSaveBusy(isBusy){
+  const button = document.querySelector("#shortcutForm .shortcutSaveButton");
+  const cancelButton = document.getElementById("shortcutCancelBtn");
+  if(cancelButton) cancelButton.disabled = isBusy;
+  if(!button) return;
+  if(isBusy){
+    button.dataset.idleLabel = button.dataset.idleLabel || button.textContent.trim();
+    button.disabled = true;
+    button.setAttribute("aria-busy","true");
+    button.innerHTML = `<span class="shortcutSaveSpinner" aria-hidden="true"></span>Saving...`;
+  }else{
+    button.disabled = false;
+    button.removeAttribute("aria-busy");
+    button.textContent = button.dataset.idleLabel || "Save Shortcut";
+  }
+}
+
 async function saveColorShortcut(){
-  if(!requireAdmin()) return;
+  if(!requireAdmin() || shortcutSaveInProgress) return;
   if(!supabaseClient){
     alert("Supabase is not connected. Shortcut was not saved.");
     return;
@@ -10724,17 +10746,33 @@ async function saveColorShortcut(){
     alert("Could not find this color in the cloud Price Master.");
     return;
   }
-  const {error} = await supabaseClient.from("colors").update({shortcut}).eq("id",color.id);
-  if(error){
-    const message = String(error.message || error);
-    alert(message.toLowerCase().includes("shortcut") && message.toLowerCase().includes("column")
-      ? "The shortcut database column is not ready. Run add-color-shortcuts-column.sql in Supabase SQL Editor, then try again."
-      : "Shortcut save failed: " + message);
-    return;
+  shortcutSaveInProgress = true;
+  setShortcutSaveBusy(true);
+  try{
+    const {data,error} = await supabaseClient.from("colors").update({shortcut}).eq("id",color.id).select("id").single();
+    if(error){
+      const message = String(error.message || error);
+      alert(message.toLowerCase().includes("shortcut") && message.toLowerCase().includes("column")
+        ? "The shortcut database column is not ready. Run add-color-shortcuts-column.sql in Supabase SQL Editor, then try again."
+        : "Shortcut save failed: " + message);
+      return;
+    }
+    if(!data){
+      alert("Shortcut was not saved. The color record was not updated.");
+      return;
+    }
+    color.shortcut = shortcut;
+    loadColorShortcuts();
+    cancelColorShortcutEdit();
+    renderShortcutManager();
+    setShortcutSaveBusy(true);
+    showSuccessToast("Shortcut saved");
+  }catch(error){
+    alert("Shortcut save failed: " + (error.message || error));
+  }finally{
+    shortcutSaveInProgress = false;
+    setShortcutSaveBusy(false);
   }
-  await loadDataFromJson();
-  cancelColorShortcutEdit();
-  renderShortcutManager();
 }
 
 async function deleteColorShortcut(index){
