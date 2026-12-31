@@ -437,6 +437,11 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     .btn:not(.green):not(.danger):hover{background:#a8231b;border-color:#a8231b;color:#fff}
     .btn.green{background:#2f674f;color:#fff;border-color:#2f674f;box-shadow:none}
     .btn.danger,button.danger{background:#fbefec;color:#9f2b22;border:1px solid #e4c5bf;box-shadow:none}
+    .multiCostToolbar{display:grid;grid-template-columns:minmax(220px,1.2fr) minmax(190px,.8fr);gap:10px;align-items:end;margin:14px 0}
+    .multiCostToolbar label{display:block;margin:0 0 5px;color:#475569;font-size:13px;font-weight:600}
+    .multiCostToolbar input{margin:0}
+    .multiCostSelectionCount{align-self:center;color:#64748b;font-size:13px}
+    @media(max-width:600px){.multiCostToolbar{grid-template-columns:1fr}.multiCostSelectionCount{padding:2px 0}}
 
     /* Dashboard-only layout and chart styling */
     #dashboard{--dash-ink:#0f172a;--dash-muted:#64748b;--dash-border:#dce3ed;--dash-blue:#2563eb;--dash-chart:#175da8;--dash-green:#15803d;--dash-amber:#d97706;--dash-purple:#7c3aed;display:none;max-width:1700px;margin:0 auto;padding:96px 24px 32px 72px;background:#f4f6fa;color:var(--dash-ink)}
@@ -1094,7 +1099,7 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
       <input id="recipeMasterCustom" placeholder="Custom Recipe Master Name" style="display:none">
     </div>
     <input id="hexCode" placeholder="Hex Code e.g. #6A4F22">
-    <input id="recipeThans" type="number" placeholder="Batch Thans (20/22/24)">
+    <input id="recipeThans" type="number" min="1" step="1" aria-label="Recipe batch size in thans" placeholder="Recipe batch size in thans (e.g. 20)">
     <div class="exportBar">
       <button class="btn" onclick="addDyeLine()">Add Dye</button>
       <button id="recipeSaveBtn" class="btn green" onclick="saveRecipe()">Save Recipe</button>
@@ -1142,11 +1147,20 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   <div class="card">
     <h2>Multiple Recipe Batch Costing</h2>
     <p class="muted">Select multiple saved recipes to calculate combined color consumption and summary costing.</p>
+    <div class="multiCostToolbar">
+      <div>
+        <label for="multiCostSearch">Search saved recipes</label>
+        <input id="multiCostSearch" type="search" oninput="renderMultiCostingSelect()" placeholder="Recipe no, color, master name, or dye">
+      </div>
+      <div>
+        <label for="multiCostThanCount">Cost each recipe for how many thans?</label>
+        <input id="multiCostThanCount" type="number" min="1" step="1" inputmode="numeric" placeholder="Enter costing thans (e.g. 20 or 30)">
+      </div>
+      <div id="multiCostSelectionCount" class="multiCostSelectionCount" aria-live="polite">0 recipes selected</div>
+    </div>
     <div class="tableWrap">
       <table>
-        <thead>
-          <tr><th><label><input id="multiCostSelectAll" type="checkbox" onchange="toggleMultiCostSelectAll(this.checked)"> Select All</label></th><th>Recipe No</th><th>Color Name</th><th>Batch Thans</th></tr>
-        </thead>
+        <thead><tr><th><label><input id="multiCostSelectAll" type="checkbox" onchange="toggleMultiCostSelectAll(this.checked)"> Select visible</label></th><th>Recipe No</th><th>Color Name</th><th>Recipe Batch Thans</th></tr></thead>
         <tbody id="multiCostRecipeTable"></tbody>
       </table>
     </div>
@@ -1478,6 +1492,7 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 <script>
 let colors = [];
 let recipes = [];
+let multiCostSelectedRecipeNos = new Set();
 let programs = [];
 let auditLogs = [];
 let recipeVersions = [];
@@ -1835,8 +1850,8 @@ function applyRolePermissions(){
   document.querySelectorAll("input, select, button").forEach(el=>{
     let id = el.id || "";
     let text = (el.textContent || "").trim();
-    let isSearch = id === "priceSearch" || id === "recipeSearch" || id === "historySearch" || id === "versionSearch" || id === "stockSearch" || id === "stockFilter" || id === "reportMonth";
-    let isCosting = id === "recipeSelect" || id === "thanCount" || id === "meterCount" || id === "chemicalCost" || id === "processCharge" || id === "labourCost" || id === "profitPercent" || id === "multiCostSelectAll" || id === "compareThans" || id === "compareCount" || el.classList.contains("multiCostRecipeCheck") || el.classList.contains("recipeCompareSelect") || text === "Calculate Cost" || text === "Calculate Multiple Recipe Cost" || text === "Compare Recipes" || text === "Print / Export PDF";
+    let isSearch = id === "priceSearch" || id === "recipeSearch" || id === "multiCostSearch" || id === "historySearch" || id === "versionSearch" || id === "stockSearch" || id === "stockFilter" || id === "reportMonth";
+    let isCosting = id === "recipeSelect" || id === "thanCount" || id === "multiCostThanCount" || id === "meterCount" || id === "chemicalCost" || id === "processCharge" || id === "labourCost" || id === "profitPercent" || id === "multiCostSelectAll" || id === "compareThans" || id === "compareCount" || el.classList.contains("multiCostRecipeCheck") || el.classList.contains("recipeCompareSelect") || text === "Calculate Cost" || text === "Calculate Multiple Recipe Cost" || text === "Compare Recipes" || text === "Print / Export PDF";
     let isProgramView = text === "Export" || text === "Export PDF";
     let isNavigation = id === "mobileMenuBtn" || id === "modeSwitchButton" || text === "Dashboard" || text === "Price Master" || text === "Recipe Master" || text === "Batch Costing" || text === "Recipe Compare" || text === "Program" || text === "Program Management" || text === "Process House" || text === "Chemical Stock" || text === "Stock Master" || text === "Contact Us" || text === "Import / Export" || text === "Settings / Backup" || text === "Reports" || text === "Activity Log" || text === "Activity Logs" || text === "Refresh Cloud Data" || text === "Load Report" || id === "stockBellButton" || text === "Clear";
     let isLogout = text === "Logout";
@@ -6254,6 +6269,9 @@ function resetScreenState(id){
     setValue("processCharge");
     setValue("labourCost");
     setValue("profitPercent");
+    setValue("multiCostSearch");
+    setValue("multiCostThanCount");
+    multiCostSelectedRecipeNos.clear();
     let costResult = document.getElementById("costResult");
     let multiCostResult = document.getElementById("multiCostResult");
     if(costResult) costResult.innerHTML = "";
@@ -7203,22 +7221,48 @@ function renderRecipeSelect(){
 function renderMultiCostingSelect(){
   let table = document.getElementById("multiCostRecipeTable");
   if(!table) return;
-  table.innerHTML = sortRecipes(recipes).map(r => `
+  const availableRecipeNos = new Set(recipes.map(r => String(r.recipeNo || "")));
+  multiCostSelectedRecipeNos = new Set(Array.from(multiCostSelectedRecipeNos).filter(recipeNo => availableRecipeNos.has(recipeNo)));
+  const query = (document.getElementById("multiCostSearch")?.value || "").trim().toLocaleLowerCase();
+  const visibleRecipes = sortRecipes(recipes).filter(recipe => {
+    if(!query) return true;
+    const searchable = [recipe.recipeNo, recipe.colorName, recipe.recipeMasterName, recipe.recipeThans,
+      ...(Array.isArray(recipe.dyes) ? recipe.dyes.map(dye => dye.name) : [])].join(" ").toLocaleLowerCase();
+    return searchable.includes(query);
+  });
+  table.innerHTML = visibleRecipes.map(r => `
     <tr>
-      <td><input class="multiCostRecipeCheck" type="checkbox" value="${r.recipeNo || ""}"></td>
+      <td><input class="multiCostRecipeCheck" type="checkbox" value="${r.recipeNo || ""}" ${multiCostSelectedRecipeNos.has(String(r.recipeNo || "")) ? "checked" : ""} onchange="setMultiCostRecipeSelected(this)"></td>
       <td>${r.recipeNo || ""}</td>
       <td>${r.colorName || ""}</td>
       <td>${r.recipeThans || ""}</td>
     </tr>
   `).join("") || `<tr><td colspan="4">No recipes found.</td></tr>`;
   let selectAll = document.getElementById("multiCostSelectAll");
-  if(selectAll) selectAll.checked = false;
+  if(selectAll){
+    const selectedVisibleCount = visibleRecipes.filter(r => multiCostSelectedRecipeNos.has(String(r.recipeNo || ""))).length;
+    selectAll.checked = visibleRecipes.length > 0 && selectedVisibleCount === visibleRecipes.length;
+    selectAll.indeterminate = selectedVisibleCount > 0 && selectedVisibleCount < visibleRecipes.length;
+    selectAll.disabled = visibleRecipes.length === 0;
+  }
+  const count = document.getElementById("multiCostSelectionCount");
+  if(count) count.textContent = `${multiCostSelectedRecipeNos.size} recipe${multiCostSelectedRecipeNos.size === 1 ? "" : "s"} selected`;
+}
+
+function setMultiCostRecipeSelected(checkbox){
+  const recipeNo = String(checkbox?.value || "");
+  if(!recipeNo) return;
+  if(checkbox.checked) multiCostSelectedRecipeNos.add(recipeNo);
+  else multiCostSelectedRecipeNos.delete(recipeNo);
+  renderMultiCostingSelect();
 }
 
 function toggleMultiCostSelectAll(checked){
-  document.querySelectorAll(".multiCostRecipeCheck").forEach(cb => {
-    cb.checked = checked;
+  document.querySelectorAll("#multiCostRecipeTable .multiCostRecipeCheck").forEach(cb => {
+    if(checked) multiCostSelectedRecipeNos.add(String(cb.value));
+    else multiCostSelectedRecipeNos.delete(String(cb.value));
   });
+  renderMultiCostingSelect();
 }
 
 function calculateCost(){
@@ -7315,27 +7359,39 @@ function calculateCost(){
 }
 
 function calculateMultiRecipeCost(){
-  let selectedNos = Array.from(document.querySelectorAll(".multiCostRecipeCheck:checked")).map(cb => cb.value);
+  let selectedNos = Array.from(multiCostSelectedRecipeNos);
   if(!selectedNos.length){
     alert("Select recipes for multiple recipe costing");
     return;
   }
 
+  const targetThans = Number(document.getElementById("multiCostThanCount")?.value);
+  if(!Number.isFinite(targetThans) || targetThans <= 0){
+    alert("Enter the costing thans for each selected recipe");
+    document.getElementById("multiCostThanCount")?.focus();
+    return;
+  }
+
   let selectedRecipes = sortRecipes(recipes.filter(recipe => selectedNos.includes(String(recipe.recipeNo || ""))));
+  const missingBatchRecipes = selectedRecipes.filter(recipe => !(Number(recipe.recipeThans) > 0));
+  if(missingBatchRecipes.length){
+    alert(`Add saved Batch Thans to these recipes before costing: ${missingBatchRecipes.map(recipe => recipe.recipeNo).join(", ")}`);
+    return;
+  }
   let polyesterGrams = 0;
   let cottonGrams = 0;
   let totalCost = 0;
-  let totalThans = 0;
-  let perThanCosts = [];
+  let totalThans = targetThans * selectedRecipes.length;
   let missingPrices = new Set();
+  let recipeRows = "";
 
   selectedRecipes.forEach(recipe => {
-    let recipeThans = Number(recipe.recipeThans) || 0;
+    let recipeThans = Number(recipe.recipeThans);
+    let scale = targetThans / recipeThans;
     let recipeCost = 0;
-    totalThans += recipeThans;
 
     (recipe.dyes || []).forEach(dye => {
-      let qty = Number(dye.qty) || 0;
+      let qty = (Number(dye.qty) || 0) * scale;
       let colorType = getDyeColorType(dye.name);
       if(colorType === "COTTON") cottonGrams += qty;
       else polyesterGrams += qty;
@@ -7347,13 +7403,12 @@ function calculateMultiRecipeCost(){
     });
 
     totalCost += recipeCost;
-    if(recipeThans > 0) perThanCosts.push(recipeCost / recipeThans);
+    recipeRows += `<tr><td>${recipe.recipeNo || ""}</td><td>${recipe.colorName || ""}</td><td>${recipeThans}</td><td>${targetThans}</td><td>${formatMoney(recipeCost)}</td></tr>`;
   });
 
   let totalGrams = polyesterGrams + cottonGrams;
   let perThanCost = totalThans > 0 ? totalCost / totalThans : 0;
   let averageBatchCost = selectedRecipes.length ? totalCost / selectedRecipes.length : 0;
-  let averagePerThanCost = perThanCosts.length ? perThanCosts.reduce((sum, value) => sum + value, 0) / perThanCosts.length : 0;
   let warningHtml = missingPrices.size
     ? `<div class="warningBox"><b>Missing price warning:</b> ${Array.from(missingPrices).join(", ")} counted as 0.</div>`
     : "";
@@ -7361,7 +7416,12 @@ function calculateMultiRecipeCost(){
   document.getElementById("multiCostResult").innerHTML = `
     <h2>Multiple Recipe Costing Summary</h2>
     <p><b>Selected Recipe Nos:</b> ${selectedRecipes.map(r => r.recipeNo).join(", ")}</p>
+    <p><b>Costing Batch:</b> ${targetThans} thans for each recipe (${totalThans} total thans)</p>
     ${warningHtml}
+    <table>
+      <thead><tr><th>Recipe No</th><th>Color Name</th><th>Saved Recipe Batch</th><th>Costed Thans</th><th>Dye Cost</th></tr></thead>
+      <tbody>${recipeRows}</tbody>
+    </table>
     <table>
       <tbody>
         <tr><th>Total Polyester color consumption</th><td>${formatGrams(polyesterGrams)}</td></tr>
@@ -7370,7 +7430,6 @@ function calculateMultiRecipeCost(){
         <tr><th>Total batch cost</th><td><b>${formatMoney(totalCost)}</b></td></tr>
         <tr><th>Per than cost</th><td><b>${formatMoney(perThanCost)}</b></td></tr>
         <tr><th>Average batch cost</th><td><b>${formatMoney(averageBatchCost)}</b></td></tr>
-        <tr><th>Average per than cost</th><td><b>${formatMoney(averagePerThanCost)}</b></td></tr>
       </tbody>
     </table>
   `;
