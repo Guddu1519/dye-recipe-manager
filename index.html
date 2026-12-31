@@ -442,6 +442,10 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     .multiCostToolbar input{margin:0}
     .multiCostSelectionCount{align-self:center;color:#64748b;font-size:13px}
     @media(max-width:600px){.multiCostToolbar{grid-template-columns:1fr}.multiCostSelectionCount{padding:2px 0}}
+    .shortcutToolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    #shortcutForm{display:none}
+    #shortcutForm.active{display:block}
+    .shortcutCodeBadge{display:inline-block;padding:4px 8px;border:1px solid #cbd5e1;border-radius:7px;background:#f8fafc;color:#17243a;font-weight:700;letter-spacing:.04em}
     #recipeBuilder .builderIntro{margin:0 0 12px;color:#64748b;font-size:13px}
     #recipeBuilder .builderMetaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
     #recipeBuilder .builderPickerGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
@@ -961,6 +965,7 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   <button style="order:11" onclick="showTab('reports',this)">Reports</button>
   <button style="order:12" onclick="showTab('history',this)">Activity Logs</button>
   <button id="refreshCloudBtn" style="order:13" onclick="refreshCloudData(this)">Refresh Cloud Data</button>
+  <button style="order:2.7" onclick="showTab('shortcuts',this)">Shortcut Manager</button>
   <input type="file" id="importFile" style="display:none" onchange="importData(event)">
 
 <input type="file"
@@ -1107,8 +1112,8 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     <h2>Recipe Master</h2>
     <div id="recipeEditModeBanner" class="recipeEditBanner">Edit Mode</div>
     <div class="row">
-      <input id="recipeNo" placeholder="Recipe No">
-      <input id="recipeColor" placeholder="Color Name">
+  <input id="recipeNo" placeholder="Recipe No" onkeydown="handleRecipeFieldEnter(event,this)">
+      <input id="recipeColor" placeholder="Color Name" onkeydown="handleRecipeFieldEnter(event,this)">
     </div>
     <div class="row">
       <select id="recipeMasterName" onchange="toggleRecipeMasterCustom()">
@@ -1118,10 +1123,10 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
         <option value="OWN">OWN</option>
         <option value="__CUSTOM__">Custom</option>
       </select>
-      <input id="recipeMasterCustom" placeholder="Custom Recipe Master Name" style="display:none">
+      <input id="recipeMasterCustom" placeholder="Custom Recipe Master Name" style="display:none" onkeydown="handleRecipeFieldEnter(event,this)">
     </div>
-    <input id="hexCode" placeholder="Hex Code e.g. #6A4F22">
-    <input id="recipeThans" type="number" min="1" step="1" aria-label="Recipe batch size in thans" placeholder="Recipe batch size in thans (e.g. 20)">
+    <input id="hexCode" placeholder="Hex Code e.g. #6A4F22" onkeydown="handleRecipeFieldEnter(event,this)">
+    <input id="recipeThans" type="number" min="1" step="1" aria-label="Recipe batch size in thans" placeholder="Recipe batch size in thans (e.g. 20)" onkeydown="handleRecipeFieldEnter(event,this)">
     <div class="exportBar">
       <button class="btn" onclick="addDyeLine()">Add Dye</button>
       <button id="recipeSaveBtn" class="btn green" onclick="saveRecipe()">Save Recipe</button>
@@ -1148,8 +1153,8 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     <h2>Recipe Builder</h2>
     <p class="builderIntro">Choose dye colors from the Polyester and Cotton panels, enter each quantity in grams, then save as a recipe. Recipe Master remains available separately.</p>
     <div class="builderMetaGrid">
-      <input id="builderRecipeNo" placeholder="Recipe No">
-      <input id="builderRecipeColor" placeholder="Color Name">
+      <input id="builderRecipeNo" placeholder="Recipe No" onkeydown="handleRecipeFieldEnter(event,this)">
+      <input id="builderRecipeColor" placeholder="Color Name" onkeydown="handleRecipeFieldEnter(event,this)">
       <div>
         <select id="builderRecipeMasterName" onchange="toggleRecipeBuilderMasterCustom()">
           <option value="">Select Recipe Master Name</option>
@@ -1158,10 +1163,10 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
           <option value="OWN">OWN</option>
           <option value="__CUSTOM__">Custom</option>
         </select>
-        <input id="builderRecipeMasterCustom" placeholder="Custom Recipe Master Name" style="display:none">
+        <input id="builderRecipeMasterCustom" placeholder="Custom Recipe Master Name" style="display:none" onkeydown="handleRecipeFieldEnter(event,this)">
       </div>
-      <input id="builderHexCode" placeholder="Hex Code e.g. #6A4F22">
-      <input id="builderRecipeThans" type="number" min="1" step="1" placeholder="Recipe Batch Thans">
+      <input id="builderHexCode" placeholder="Hex Code e.g. #6A4F22" onkeydown="handleRecipeFieldEnter(event,this)">
+      <input id="builderRecipeThans" type="number" min="1" step="1" placeholder="Recipe Batch Thans" onkeydown="handleRecipeFieldEnter(event,this)">
     </div>
     <div class="builderPickerGrid">
       <div class="builderColorPanel">
@@ -1546,6 +1551,39 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     </div>
   </div>
 </section>
+
+<section id="shortcuts">
+  <div class="card">
+    <div class="shortcutToolbar">
+      <div>
+        <h2>Shortcut Manager</h2>
+        <p class="muted">Assign a short text or number code to a dye color. In Recipe Master, type the code and press Enter to fill the full color name.</p>
+      </div>
+      <button class="btn green" onclick="beginAddColorShortcut()"><span aria-hidden="true">＋</span> Add Shortcut</button>
+    </div>
+  </div>
+  <div id="shortcutForm" class="card">
+    <h3 id="shortcutFormTitle">Add Color Shortcut</h3>
+    <input id="shortcutEditIndex" type="hidden" value="">
+    <div class="row">
+      <select id="shortcutColorSelect" aria-label="Choose color for shortcut"></select>
+      <input id="shortcutCodeInput" type="text" maxlength="24" autocomplete="off" placeholder="Shortcut code, such as BRO or 3G" aria-label="Shortcut code">
+    </div>
+    <div class="exportBar">
+      <button class="btn green" onclick="saveColorShortcut()">Save Shortcut</button>
+      <button class="btn" onclick="cancelColorShortcutEdit()">Cancel</button>
+    </div>
+  </div>
+  <div class="card">
+    <input id="shortcutSearch" type="search" placeholder="Search color or shortcut" oninput="renderShortcutManager()">
+    <div class="tableWrap">
+      <table>
+        <thead><tr><th>Color Name</th><th>Shortcut</th><th>Action</th></tr></thead>
+        <tbody id="shortcutTable"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
 <footer class="footerLine">Registered & Developed by MONICA TEXTILE MILLS, Pali Rajasthan, India.</footer>
 </div>
 
@@ -1567,6 +1605,7 @@ let colors = [];
 let recipes = [];
 let multiCostSelectedRecipeNos = new Set();
 let recipeBuilderSelectedDyes = new Map();
+let colorShortcuts = [];
 let programs = [];
 let auditLogs = [];
 let recipeVersions = [];
@@ -1924,10 +1963,10 @@ function applyRolePermissions(){
   document.querySelectorAll("input, select, button").forEach(el=>{
     let id = el.id || "";
     let text = (el.textContent || "").trim();
-    let isSearch = id === "priceSearch" || id === "recipeSearch" || id === "multiCostSearch" || id === "builderPolySearch" || id === "builderCottonSearch" || id === "historySearch" || id === "versionSearch" || id === "stockSearch" || id === "stockFilter" || id === "reportMonth";
+    let isSearch = id === "priceSearch" || id === "recipeSearch" || id === "multiCostSearch" || id === "builderPolySearch" || id === "builderCottonSearch" || id === "shortcutSearch" || id === "historySearch" || id === "versionSearch" || id === "stockSearch" || id === "stockFilter" || id === "reportMonth";
     let isCosting = id === "recipeSelect" || id === "thanCount" || id === "multiCostThanCount" || id === "meterCount" || id === "chemicalCost" || id === "processCharge" || id === "labourCost" || id === "profitPercent" || id === "multiCostSelectAll" || id === "compareThans" || id === "compareCount" || el.classList.contains("multiCostRecipeCheck") || el.classList.contains("recipeCompareSelect") || text === "Calculate Cost" || text === "Calculate Multiple Recipe Cost" || text === "Compare Recipes" || text === "Print / Export PDF";
     let isProgramView = text === "Export" || text === "Export PDF";
-    let isNavigation = id === "mobileMenuBtn" || id === "modeSwitchButton" || text === "Dashboard" || text === "Price Master" || text === "Recipe Master" || text === "Recipe Builder" || text === "Batch Costing" || text === "Recipe Compare" || text === "Program" || text === "Program Management" || text === "Process House" || text === "Chemical Stock" || text === "Stock Master" || text === "Contact Us" || text === "Import / Export" || text === "Settings / Backup" || text === "Reports" || text === "Activity Log" || text === "Activity Logs" || text === "Refresh Cloud Data" || text === "Load Report" || id === "stockBellButton" || text === "Clear";
+    let isNavigation = id === "mobileMenuBtn" || id === "modeSwitchButton" || text === "Dashboard" || text === "Price Master" || text === "Recipe Master" || text === "Recipe Builder" || text === "Batch Costing" || text === "Recipe Compare" || text === "Program" || text === "Program Management" || text === "Process House" || text === "Chemical Stock" || text === "Stock Master" || text === "Contact Us" || text === "Import / Export" || text === "Settings / Backup" || text === "Reports" || text === "Activity Log" || text === "Activity Logs" || text === "Refresh Cloud Data" || text === "Shortcut Manager" || text === "Load Report" || id === "stockBellButton" || text === "Clear";
     let isLogout = text === "Logout";
     let isLogin = id === "loginEmail" || id === "loginPassword" || text === "Login";
     let isAllowedViewerControl = isSearch || isCosting || isProgramView || isNavigation || isLogout || isLogin;
@@ -6681,7 +6720,7 @@ function addDyeLine(name="", qty="", force=false){
       <div class="suggestionBox"></div>
     </div>
 
-    <input class="dyeQty" type="number" placeholder="Qty grams" value="${qty}">
+    <input class="dyeQty" type="number" placeholder="Qty grams" value="${qty}" onkeydown="handleDyeQuantityKey(event,this)">
 
     <button class="danger" aria-label="Remove dye" title="Remove dye" onclick="this.parentElement.remove()">×</button>
   `;
@@ -6744,6 +6783,35 @@ function chooseDyeSuggestion(input, item){
   input.value = selectedName;
   input.dataset.suggestionIndex = "-1";
   if(box) box.style.display = "none";
+  return true;
+}
+
+function handleRecipeFieldEnter(event, input){
+  if(event.key !== "Enter" || event.shiftKey) return;
+  const section = input.closest("section");
+  if(!section) return;
+  const fields = Array.from(section.querySelectorAll('input:not([type="hidden"]), select, textarea'))
+    .filter(field => !field.disabled && field.offsetParent !== null);
+  const index = fields.indexOf(input);
+  const next = index >= 0 ? fields[index + 1] : null;
+  if(!next) return;
+  event.preventDefault();
+  next.focus();
+}
+
+function handleDyeQuantityKey(event, input){
+  if(event.key !== "Enter" || event.shiftKey) return;
+  event.preventDefault();
+  const row = input.closest(".dyeRow");
+  let nextRow = row?.nextElementSibling;
+  while(nextRow && !nextRow.classList.contains("dyeRow")) nextRow = nextRow.nextElementSibling;
+  if(!nextRow){
+    if(document.querySelectorAll("#dyeLines .dyeRow").length >= 20) return;
+    addDyeLine("", "", true);
+    const rows = document.querySelectorAll("#dyeLines .dyeRow");
+    nextRow = rows[rows.length - 1];
+  }
+  nextRow?.querySelector(".dyeName")?.focus();
 }
 
 function handleDyeSuggestionKey(event, input){
@@ -6767,7 +6835,19 @@ function handleDyeSuggestionKey(event, input){
     let activeIndex = Number(input.dataset.suggestionIndex || -1);
     if(box.style.display !== "none" && items.length){
       event.preventDefault();
-      chooseDyeSuggestion(input, items[activeIndex >= 0 ? activeIndex : 0]);
+      const exactIndex = items.findIndex(item => normalizeName(item.dataset.name || item.textContent) === normalizeName(input.value));
+      chooseDyeSuggestion(input, items[activeIndex >= 0 ? activeIndex : (exactIndex >= 0 ? exactIndex : 0)]);
+      return;
+    }
+    const shortcutColor = resolveColorShortcut(input.value);
+    const exactColor = colors.find(color => normalizeName(color.name) === normalizeName(input.value));
+    const selectedColor = shortcutColor || exactColor;
+    if(selectedColor){
+      event.preventDefault();
+      input.value = selectedColor.name;
+      input.dataset.suggestionIndex = "-1";
+      const quantityInput = input.closest(".dyeRow")?.querySelector(".dyeQty");
+      quantityInput?.focus();
     }
   }
 }
@@ -6784,10 +6864,15 @@ function showDyeSuggestions(input){
     return;
   }
 
+  const shortcutMatch = resolveColorShortcut(text);
   let matches = colors
     .filter(c => c.name.includes(text))
     .sort((a,b) => a.name.localeCompare(b.name))
     .slice(0, 20);
+
+  if(shortcutMatch){
+    matches = [shortcutMatch, ...matches.filter(color => normalizeName(color.name) !== normalizeName(shortcutMatch.name))];
+  }
 
   if(matches.length === 0){
     box.style.display = "none";
@@ -6798,7 +6883,8 @@ function showDyeSuggestions(input){
     let item = document.createElement("div");
     item.className = "suggestionItem";
     item.dataset.name = c.name;
-    item.innerHTML = `${c.name} <span>Rs. ${c.rate}/kg</span>`;
+    const matchedShortcut = colorShortcuts.find(entry => normalizeName(entry.shortcut) === text && normalizeName(entry.colorName) === normalizeName(c.name));
+    item.innerHTML = `${c.name} <span>${matchedShortcut ? "Shortcut " + matchedShortcut.shortcut : "Rs. " + c.rate + "/kg"}</span>`;
 
     item.onmousedown = function(event){
       event.preventDefault();
@@ -10481,6 +10567,7 @@ function importExcelRates(e){
 }
 
 function renderAll(){
+  loadColorShortcuts();
   renderDashboard();
   renderReports();
   renderColors();
@@ -10493,6 +10580,7 @@ function renderAll(){
   renderPrograms();
   renderAuditLogs();
   renderRecipeVersions();
+  renderShortcutManager();
   renderProcessHouses();
   renderStock();
 } 
@@ -10514,6 +10602,157 @@ async function refreshCloudData(button){
       refreshButton.textContent = oldText || "Refresh Cloud Data";
     }
   }
+}
+
+function loadColorShortcuts(){
+  colorShortcuts = colors
+    .filter(color => String(color.shortcut || "").trim())
+    .map(color => ({id:color.id,colorName:String(color.name || "").trim().toUpperCase(),shortcut:String(color.shortcut || "").trim().toUpperCase()}));
+}
+
+function resolveColorShortcut(value){
+  const code = normalizeName(value);
+  if(!code) return null;
+  const entry = colorShortcuts.find(item => normalizeName(item.shortcut) === code);
+  return entry ? colors.find(color => normalizeName(color.name) === normalizeName(entry.colorName)) || null : null;
+}
+
+function renderShortcutManager(){
+  const select = document.getElementById("shortcutColorSelect");
+  if(select){
+    const currentValue = select.value;
+    select.innerHTML = `<option value="">Select a color</option>` + colors.slice().sort((a,b) => a.name.localeCompare(b.name)).map(color => {
+      const name = String(color.name || "").trim().toUpperCase();
+      return `<option value="${escapeRecipeBuilderText(name)}">${escapeRecipeBuilderText(name)}</option>`;
+    }).join("");
+    if(Array.from(select.options).some(option => option.value === currentValue)) select.value = currentValue;
+  }
+
+  const query = (document.getElementById("shortcutSearch")?.value || "").trim().toUpperCase();
+  const rows = colorShortcuts
+    .map((item,index) => ({...item,index}))
+    .filter(item => !query || item.colorName.includes(query) || item.shortcut.includes(query))
+    .sort((a,b) => a.colorName.localeCompare(b.colorName));
+  const table = document.getElementById("shortcutTable");
+  if(table){
+    table.innerHTML = rows.map(item => `<tr>
+      <td>${escapeRecipeBuilderText(item.colorName)}</td>
+      <td><span class="shortcutCodeBadge">${escapeRecipeBuilderText(item.shortcut)}</span></td>
+      <td><button type="button" onclick="editColorShortcut(${item.index})">Edit</button><button type="button" class="danger" onclick="deleteColorShortcut(${item.index})">Delete</button></td>
+    </tr>`).join("") || `<tr><td colspan="3" class="muted">No shortcuts saved yet.</td></tr>`;
+  }
+  applyRolePermissions();
+}
+
+function beginAddColorShortcut(){
+  if(!requireAdmin()) return;
+  cancelColorShortcutEdit();
+  renderShortcutManager();
+  document.getElementById("shortcutForm")?.classList.add("active");
+  document.getElementById("shortcutColorSelect")?.focus();
+}
+
+function cancelColorShortcutEdit(){
+  const form = document.getElementById("shortcutForm");
+  form?.classList.remove("active");
+  const index = document.getElementById("shortcutEditIndex");
+  const color = document.getElementById("shortcutColorSelect");
+  const code = document.getElementById("shortcutCodeInput");
+  const title = document.getElementById("shortcutFormTitle");
+  if(color) color.disabled = false;
+  if(index) index.value = "";
+  if(color) color.value = "";
+  if(code) code.value = "";
+  if(title) title.textContent = "Add Color Shortcut";
+}
+
+function editColorShortcut(index){
+  if(!requireAdmin()) return;
+  const item = colorShortcuts[index];
+  if(!item) return;
+  renderShortcutManager();
+  document.getElementById("shortcutEditIndex").value = String(index);
+  document.getElementById("shortcutColorSelect").value = item.colorName;
+  document.getElementById("shortcutColorSelect").disabled = true;
+  document.getElementById("shortcutCodeInput").value = item.shortcut;
+  document.getElementById("shortcutFormTitle").textContent = "Edit Color Shortcut";
+  document.getElementById("shortcutForm").classList.add("active");
+  document.getElementById("shortcutCodeInput").focus();
+}
+
+async function saveColorShortcut(){
+  if(!requireAdmin()) return;
+  if(!supabaseClient){
+    alert("Supabase is not connected. Shortcut was not saved.");
+    return;
+  }
+  const colorName = normalizeName(document.getElementById("shortcutColorSelect")?.value);
+  const rawCode = String(document.getElementById("shortcutCodeInput")?.value || "").trim();
+  const shortcut = rawCode.toUpperCase();
+  const editIndexValue = document.getElementById("shortcutEditIndex")?.value;
+  const editIndex = editIndexValue === "" ? -1 : Number(editIndexValue);
+
+  if(!colorName || !colors.some(color => normalizeName(color.name) === colorName)){
+    alert("Select a color from Price Master.");
+    document.getElementById("shortcutColorSelect")?.focus();
+    return;
+  }
+  if(!/^[A-Z0-9]+$/.test(shortcut)){
+    alert("Use letters and numbers only for a shortcut, such as BRO or 3G.");
+    document.getElementById("shortcutCodeInput")?.focus();
+    return;
+  }
+
+  const duplicateCode = colorShortcuts.findIndex((item,index) => index !== editIndex && normalizeName(item.shortcut) === normalizeName(shortcut));
+  if(duplicateCode >= 0){
+    alert("That shortcut is already assigned to " + colorShortcuts[duplicateCode].colorName + ".");
+    document.getElementById("shortcutCodeInput")?.focus();
+    return;
+  }
+
+  const otherColorIndex = colorShortcuts.findIndex((item,index) => index !== editIndex && normalizeName(item.colorName) === colorName);
+  if(editIndex >= 0 && colorShortcuts[editIndex] && normalizeName(colorShortcuts[editIndex].colorName) !== colorName){
+    alert("When editing a shortcut, keep the same color selected. Delete it first to assign the code to another color.");
+    return;
+  }
+  if(otherColorIndex >= 0){
+    alert("This color already has a shortcut. Edit its existing entry instead.");
+    return;
+  }
+  const color = colors.find(item => normalizeName(item.name) === colorName);
+  if(!color?.id){
+    alert("Could not find this color in the cloud Price Master.");
+    return;
+  }
+  const {error} = await supabaseClient.from("colors").update({shortcut}).eq("id",color.id);
+  if(error){
+    const message = String(error.message || error);
+    alert(message.toLowerCase().includes("shortcut") && message.toLowerCase().includes("column")
+      ? "The shortcut database column is not ready. Run add-color-shortcuts-column.sql in Supabase SQL Editor, then try again."
+      : "Shortcut save failed: " + message);
+    return;
+  }
+  await loadDataFromJson();
+  cancelColorShortcutEdit();
+  renderShortcutManager();
+}
+
+async function deleteColorShortcut(index){
+  if(!requireAdmin()) return;
+  if(!supabaseClient){
+    alert("Supabase is not connected. Shortcut was not deleted.");
+    return;
+  }
+  const item = colorShortcuts[index];
+  if(!item || !confirm("Delete shortcut " + item.shortcut + " for " + item.colorName + "?")) return;
+  const color = colors.find(entry => normalizeName(entry.name) === normalizeName(item.colorName));
+  if(!color?.id) return;
+  const {error} = await supabaseClient.from("colors").update({shortcut:null}).eq("id",color.id);
+  if(error){
+    alert("Shortcut delete failed: " + error.message);
+    return;
+  }
+  await loadDataFromJson();
 }
 
 async function loadDataFromJson(){
@@ -10540,6 +10779,7 @@ console.log("SUPABASE COLORS:", colorData);
       id: c.id,
       name: c.name,
       rate: c.rate,
+      shortcut: c.shortcut || "",
       colorType: getColorType(c.name, c.color_type || c.type)
     })).sort((a,b) => normalizeName(a.name).localeCompare(normalizeName(b.name)));
 
