@@ -442,6 +442,27 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
     .multiCostToolbar input{margin:0}
     .multiCostSelectionCount{align-self:center;color:#64748b;font-size:13px}
     @media(max-width:600px){.multiCostToolbar{grid-template-columns:1fr}.multiCostSelectionCount{padding:2px 0}}
+    #recipeBuilder .builderIntro{margin:0 0 12px;color:#64748b;font-size:13px}
+    #recipeBuilder .builderMetaGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 10px}
+    #recipeBuilder .builderPickerGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    #recipeBuilder .builderColorPanel{min-width:0;border:1px solid #d7dfe8;border-radius:10px;padding:12px;background:#fff}
+    #recipeBuilder .builderColorPanel h3{margin:0 0 7px;font-size:15px;color:#17243a}
+    #recipeBuilder .builderColorPanel input{margin-bottom:8px}
+    #recipeBuilder .builderTiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+    #recipeBuilder .builderTile{min-width:0;min-height:105px;padding:8px;border:1px solid #dbe2ea;border-radius:8px;background:#fff;display:flex;flex-direction:column;align-items:stretch;gap:5px}
+    #recipeBuilder .builderSwatch{height:26px;flex:0 0 26px;border:1px solid #00000018;border-radius:5px}
+    #recipeBuilder .builderTileName{min-height:30px;display:flex;align-items:center;justify-content:center;text-align:center;overflow-wrap:anywhere;font-size:11px;font-weight:700;line-height:1.2;color:#17243a}
+    #recipeBuilder .builderTile button{min-height:27px;padding:5px 8px;font-size:11px}
+    #recipeBuilder .builderTile button.builderAdded{background:#edf3fa;color:#315278;border-color:#cbd7e5}
+    #recipeBuilder .builderIngredients{margin-top:12px}
+    #recipeBuilder .builderIngredients table{margin:0}
+    #recipeBuilder .builderIngredients input{width:150px;max-width:100%;margin:0}
+    #recipeBuilder .builderIngredients td:last-child{width:70px}
+    #recipeBuilder .builderFooter{display:flex;justify-content:flex-end;align-items:center;gap:14px;flex-wrap:wrap;margin-top:10px}
+    #recipeBuilder .builderTotal{font-weight:700;color:#17243a}
+    #recipeBuilder .builderActions{display:flex;gap:8px}
+    @media(max-width:980px){#recipeBuilder .builderPickerGrid{grid-template-columns:1fr}#recipeBuilder .builderTiles{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    @media(max-width:620px){#recipeBuilder .builderMetaGrid{grid-template-columns:1fr}#recipeBuilder .builderTiles{grid-template-columns:repeat(2,minmax(0,1fr))}#recipeBuilder .builderFooter{justify-content:space-between}}
 
     /* Dashboard-only layout and chart styling */
     #dashboard{--dash-ink:#0f172a;--dash-muted:#64748b;--dash-border:#dce3ed;--dash-blue:#2563eb;--dash-chart:#175da8;--dash-green:#15803d;--dash-amber:#d97706;--dash-purple:#7c3aed;display:none;max-width:1700px;margin:0 auto;padding:96px 24px 32px 72px;background:#f4f6fa;color:var(--dash-ink)}
@@ -928,6 +949,7 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
   </div>
   <button style="order:1" class="active" onclick="showTab('dashboard',this)">Dashboard</button>
   <button style="order:2" onclick="showTab('recipe',this)">Recipe Master</button>
+  <button style="order:2.5" onclick="showTab('recipeBuilder',this)">Recipe Builder</button>
   <button style="order:3" onclick="showTab('costing',this)">Batch Costing</button>
   <button style="order:4" onclick="showTab('recipeCompare',this)">Recipe Compare</button>
   <button style="order:5" onclick="showTab('price',this)">Price Master</button>
@@ -1118,6 +1140,57 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
       </thead>
       <tbody id="recipeTable"></tbody>
     </table>
+  </div>
+</section>
+
+<section id="recipeBuilder">
+  <div class="card">
+    <h2>Recipe Builder</h2>
+    <p class="builderIntro">Choose dye colors from the Polyester and Cotton panels, enter each quantity in grams, then save as a recipe. Recipe Master remains available separately.</p>
+    <div class="builderMetaGrid">
+      <input id="builderRecipeNo" placeholder="Recipe No">
+      <input id="builderRecipeColor" placeholder="Color Name">
+      <div>
+        <select id="builderRecipeMasterName" onchange="toggleRecipeBuilderMasterCustom()">
+          <option value="">Select Recipe Master Name</option>
+          <option value="SARVAN JI">SARVAN JI</option>
+          <option value="NARPAT JI">NARPAT JI</option>
+          <option value="OWN">OWN</option>
+          <option value="__CUSTOM__">Custom</option>
+        </select>
+        <input id="builderRecipeMasterCustom" placeholder="Custom Recipe Master Name" style="display:none">
+      </div>
+      <input id="builderHexCode" placeholder="Hex Code e.g. #6A4F22">
+      <input id="builderRecipeThans" type="number" min="1" step="1" placeholder="Recipe Batch Thans">
+    </div>
+    <div class="builderPickerGrid">
+      <div class="builderColorPanel">
+        <h3>Polyester Colors</h3>
+        <input id="builderPolySearch" type="search" placeholder="Search Polyester colors" oninput="renderRecipeBuilder()">
+        <div id="builderPolyTiles" class="builderTiles"></div>
+      </div>
+      <div class="builderColorPanel">
+        <h3>Cotton Colors</h3>
+        <input id="builderCottonSearch" type="search" placeholder="Search Cotton colors" oninput="renderRecipeBuilder()">
+        <div id="builderCottonTiles" class="builderTiles"></div>
+      </div>
+    </div>
+    <div class="builderIngredients">
+      <h3>Recipe Ingredients</h3>
+      <div class="tableWrap">
+        <table>
+          <thead><tr><th>Dye Name</th><th>Quantity (g)</th><th>Action</th></tr></thead>
+          <tbody id="builderIngredientsTable"></tbody>
+        </table>
+      </div>
+      <div class="builderFooter">
+        <span id="builderTotalQuantity" class="builderTotal">Total dye quantity: 0 g</span>
+        <div class="builderActions">
+          <button class="btn" onclick="clearRecipeBuilder()">Clear Builder</button>
+          <button class="btn green" onclick="saveRecipeFromBuilder()">Save Recipe</button>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1493,6 +1566,7 @@ button:disabled,input:disabled,select:disabled{opacity:.55;cursor:not-allowed}
 let colors = [];
 let recipes = [];
 let multiCostSelectedRecipeNos = new Set();
+let recipeBuilderSelectedDyes = new Map();
 let programs = [];
 let auditLogs = [];
 let recipeVersions = [];
@@ -1850,10 +1924,10 @@ function applyRolePermissions(){
   document.querySelectorAll("input, select, button").forEach(el=>{
     let id = el.id || "";
     let text = (el.textContent || "").trim();
-    let isSearch = id === "priceSearch" || id === "recipeSearch" || id === "multiCostSearch" || id === "historySearch" || id === "versionSearch" || id === "stockSearch" || id === "stockFilter" || id === "reportMonth";
+    let isSearch = id === "priceSearch" || id === "recipeSearch" || id === "multiCostSearch" || id === "builderPolySearch" || id === "builderCottonSearch" || id === "historySearch" || id === "versionSearch" || id === "stockSearch" || id === "stockFilter" || id === "reportMonth";
     let isCosting = id === "recipeSelect" || id === "thanCount" || id === "multiCostThanCount" || id === "meterCount" || id === "chemicalCost" || id === "processCharge" || id === "labourCost" || id === "profitPercent" || id === "multiCostSelectAll" || id === "compareThans" || id === "compareCount" || el.classList.contains("multiCostRecipeCheck") || el.classList.contains("recipeCompareSelect") || text === "Calculate Cost" || text === "Calculate Multiple Recipe Cost" || text === "Compare Recipes" || text === "Print / Export PDF";
     let isProgramView = text === "Export" || text === "Export PDF";
-    let isNavigation = id === "mobileMenuBtn" || id === "modeSwitchButton" || text === "Dashboard" || text === "Price Master" || text === "Recipe Master" || text === "Batch Costing" || text === "Recipe Compare" || text === "Program" || text === "Program Management" || text === "Process House" || text === "Chemical Stock" || text === "Stock Master" || text === "Contact Us" || text === "Import / Export" || text === "Settings / Backup" || text === "Reports" || text === "Activity Log" || text === "Activity Logs" || text === "Refresh Cloud Data" || text === "Load Report" || id === "stockBellButton" || text === "Clear";
+    let isNavigation = id === "mobileMenuBtn" || id === "modeSwitchButton" || text === "Dashboard" || text === "Price Master" || text === "Recipe Master" || text === "Recipe Builder" || text === "Batch Costing" || text === "Recipe Compare" || text === "Program" || text === "Program Management" || text === "Process House" || text === "Chemical Stock" || text === "Stock Master" || text === "Contact Us" || text === "Import / Export" || text === "Settings / Backup" || text === "Reports" || text === "Activity Log" || text === "Activity Logs" || text === "Refresh Cloud Data" || text === "Load Report" || id === "stockBellButton" || text === "Clear";
     let isLogout = text === "Logout";
     let isLogin = id === "loginEmail" || id === "loginPassword" || text === "Login";
     let isAllowedViewerControl = isSearch || isCosting || isProgramView || isNavigation || isLogout || isLogin;
@@ -6839,10 +6913,10 @@ function getRecipeMasterNameValue(){
 }
 
 async function saveRecipe(){
-  if(!requireAdmin()) return;
+  if(!requireAdmin()) return false;
   if(!supabaseClient){
     alert("Supabase is not connected. Data was not saved.");
-    return;
+    return false;
   }
 
   let recipeNo = document.getElementById("recipeNo").value.trim();
@@ -6860,19 +6934,19 @@ async function saveRecipe(){
 
   if(!recipeNo || !colorName || !recipeMasterName || !recipeThans || Number(recipeThans) <= 0 || dyes.length < 2){
     alert("Recipe No, Color Name, Recipe Master Name, Batch Thans and minimum 2 dyes required");
-    return;
+    return false;
   }
 
   if(dyes.length > 20){
     alert("Maximum 20 dyes allowed");
-    return;
+    return false;
   }
 
   let dyeNames = dyes.map(d => normalizeName(d.name));
   let duplicateDye = dyes.find((d, index) => dyeNames.indexOf(normalizeName(d.name)) !== index);
   if(duplicateDye){
     alert("You already have this color in the recipe.");
-    return;
+    return false;
   }
 
   let missingPrices = dyes.filter(d => !findColorByName(d.name)).map(d => d.name);
@@ -6901,19 +6975,19 @@ async function saveRecipe(){
   let oldRecipeNo = oldRecipe.recipeNo;
   if(oldRecipeNo !== recipeNo && recipes.some(r=>r.recipeNo === recipeNo)){
     alert("Recipe No already exists");
-    return;
+    return false;
   }
 } else {
   if(recipes.some(r=>r.recipeNo === recipeNo)){
     alert("Recipe No already exists");
-    return;
+    return false;
   }
 }
 
 setRecipeSaveBusy(true, actionType);
 try{
   const saved = await saveRecipeRecord(obj);
-  if(!saved) return;
+  if(!saved) return false;
 
   if(oldValue) await saveRecipeVersion(oldValue, "before update");
   await saveRecipeVersion(obj, actionType);
@@ -6922,6 +6996,7 @@ try{
   clearRecipeForm();
   await loadDataFromJson();
   showSuccessToast(actionType === "update" ? "Successfully Edited" : "Successfully Saved");
+  return true;
 }finally{
   setRecipeSaveBusy(false, actionType);
 }
@@ -7095,6 +7170,158 @@ function clearRecipeForm(){
   ensureDefaultDyeLines();
   document.getElementById("recipeNo").placeholder = "Recipe No (next: " + getNextRecipeNo() + ")";
   applyRolePermissions();
+}
+
+function escapeRecipeBuilderText(value){
+  return String(value ?? "").replace(/[&<>"']/g, char => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[char]));
+}
+
+function recipeBuilderSwatch(name){
+  const clean = String(name || "").toUpperCase();
+  if(clean.includes("BLACK")) return "#25272b";
+  if(clean.includes("BLUE")) return clean.includes("NAVY") ? "#1d315f" : "#2456b8";
+  if(clean.includes("RED") || clean.includes("SCARLET") || clean.includes("RUBINE") || clean.includes("MAROON")) return "#c52d35";
+  if(clean.includes("YELLOW")) return "#e6c51a";
+  if(clean.includes("ORANGE")) return "#e97625";
+  if(clean.includes("BROWN")) return "#80543a";
+  if(clean.includes("GREEN")) return "#34834d";
+  if(clean.includes("VIOLET") || clean.includes("VOILET")) return "#733b85";
+  if(clean.includes("PINK")) return "#dc5592";
+  if(clean.includes("WHITE")) return "#f8fafc";
+  if(clean.includes("TURQUOISE")) return "#1f9eaa";
+  if(clean.includes("SKY")) return "#5aa9de";
+  return "#64748b";
+}
+
+function renderRecipeBuilderPanel(targetId, dyeType, query){
+  const target = document.getElementById(targetId);
+  if(!target) return;
+  const filtered = colors
+    .filter(color => dyeType === "COTTON" ? getDyeColorType(color.name) === "COTTON" : getDyeColorType(color.name) !== "COTTON")
+    .filter(color => String(color.name || "").toLocaleLowerCase().includes(query));
+
+  target.innerHTML = filtered.map(color => {
+    const name = String(color.name || "").trim().toUpperCase();
+    const safeName = escapeRecipeBuilderText(name);
+    const added = recipeBuilderSelectedDyes.has(name);
+    return `<div class="builderTile">
+      <div class="builderSwatch" style="background:${recipeBuilderSwatch(name)}" aria-hidden="true"></div>
+      <div class="builderTileName" title="${safeName}">${safeName}</div>
+      <button type="button" class="${added ? "builderAdded" : ""}" onclick="${added ? "removeRecipeBuilderDye" : "addRecipeBuilderDye"}('${safeName}')">${added ? "Added" : "Add Dye"}</button>
+    </div>`;
+  }).join("") || `<p class="muted">No ${dyeType === "COTTON" ? "Cotton" : "Polyester"} colors match this search.</p>`;
+}
+
+function renderRecipeBuilder(){
+  const section = document.getElementById("recipeBuilder");
+  if(!section) return;
+  const recipeNo = document.getElementById("builderRecipeNo");
+  if(recipeNo && !recipeNo.value) recipeNo.placeholder = "Recipe No (next: " + getNextRecipeNo() + ")";
+  const polyesterQuery = (document.getElementById("builderPolySearch")?.value || "").trim().toLocaleLowerCase();
+  const cottonQuery = (document.getElementById("builderCottonSearch")?.value || "").trim().toLocaleLowerCase();
+  renderRecipeBuilderPanel("builderPolyTiles", "POLYSTER", polyesterQuery);
+  renderRecipeBuilderPanel("builderCottonTiles", "COTTON", cottonQuery);
+
+  const table = document.getElementById("builderIngredientsTable");
+  if(table){
+    const entries = Array.from(recipeBuilderSelectedDyes.entries());
+    table.innerHTML = entries.map(([name, quantity]) => {
+      const safeName = escapeRecipeBuilderText(name);
+      return `<tr><td>${safeName}</td><td><input class="recipeBuilderQty" data-name="${safeName}" type="number" min="0" step="0.01" inputmode="decimal" placeholder="grams" value="${escapeRecipeBuilderText(quantity)}" oninput="updateRecipeBuilderQuantity('${safeName}',this)"></td><td><button type="button" class="danger" onclick="removeRecipeBuilderDye('${safeName}')">Remove</button></td></tr>`;
+    }).join("") || `<tr><td colspan="3" class="muted">Choose dye colors above to add them to this recipe.</td></tr>`;
+  }
+  updateRecipeBuilderTotal();
+  applyRolePermissions();
+}
+
+function addRecipeBuilderDye(name){
+  const cleanName = String(name || "").trim().toUpperCase();
+  if(!cleanName) return;
+  if(recipeBuilderSelectedDyes.has(cleanName)){
+    document.querySelector(`.recipeBuilderQty[data-name="${CSS.escape(cleanName)}"]`)?.focus();
+    return;
+  }
+  if(recipeBuilderSelectedDyes.size >= 20){
+    alert("Maximum 20 dyes allowed in one recipe");
+    return;
+  }
+  recipeBuilderSelectedDyes.set(cleanName, "");
+  renderRecipeBuilder();
+  document.querySelector(`.recipeBuilderQty[data-name="${CSS.escape(cleanName)}"]`)?.focus();
+}
+
+function removeRecipeBuilderDye(name){
+  recipeBuilderSelectedDyes.delete(String(name || "").trim().toUpperCase());
+  renderRecipeBuilder();
+}
+
+function updateRecipeBuilderQuantity(name, input){
+  const cleanName = String(name || "").trim().toUpperCase();
+  if(!recipeBuilderSelectedDyes.has(cleanName)) return;
+  recipeBuilderSelectedDyes.set(cleanName, input.value);
+  updateRecipeBuilderTotal();
+}
+
+function updateRecipeBuilderTotal(){
+  const total = Array.from(recipeBuilderSelectedDyes.values()).reduce((sum, value) => {
+    const quantity = Number(value);
+    return sum + (Number.isFinite(quantity) && quantity > 0 ? quantity : 0);
+  }, 0);
+  const label = document.getElementById("builderTotalQuantity");
+  if(label) label.textContent = "Total dye quantity: " + total.toLocaleString(undefined, {maximumFractionDigits:2}) + " g";
+}
+
+function toggleRecipeBuilderMasterCustom(){
+  const select = document.getElementById("builderRecipeMasterName");
+  const custom = document.getElementById("builderRecipeMasterCustom");
+  if(!select || !custom) return;
+  const isCustom = select.value === CUSTOM_RECIPE_MASTER_VALUE;
+  custom.style.display = isCustom ? "" : "none";
+  if(!isCustom) custom.value = "";
+}
+
+function clearRecipeBuilder(){
+  ["builderRecipeNo","builderRecipeColor","builderRecipeMasterCustom","builderHexCode","builderRecipeThans","builderPolySearch","builderCottonSearch"].forEach(id => {
+    const field = document.getElementById(id);
+    if(field) field.value = "";
+  });
+  const master = document.getElementById("builderRecipeMasterName");
+  if(master) master.value = "";
+  toggleRecipeBuilderMasterCustom();
+  recipeBuilderSelectedDyes.clear();
+  renderRecipeBuilder();
+}
+
+async function saveRecipeFromBuilder(){
+  if(!requireAdmin()) return;
+  const dyes = Array.from(recipeBuilderSelectedDyes.entries()).map(([name, quantity]) => ({name, qty:Number(quantity)}));
+  if(dyes.length < 2 || dyes.some(dye => !Number.isFinite(dye.qty) || dye.qty <= 0)){
+    alert("Choose at least 2 dyes and enter a positive gram quantity for each one.");
+    return;
+  }
+
+  const masterSelect = document.getElementById("builderRecipeMasterName");
+  const masterName = masterSelect?.value === CUSTOM_RECIPE_MASTER_VALUE
+    ? normalizeRecipeMasterName(document.getElementById("builderRecipeMasterCustom")?.value)
+    : normalizeRecipeMasterName(masterSelect?.value);
+  if(!masterName){
+    alert("Select or enter a Recipe Master Name.");
+    masterSelect?.focus();
+    return;
+  }
+
+  editRecipeIndex = null;
+  setRecipeBaseMode();
+  document.getElementById("recipeNo").value = document.getElementById("builderRecipeNo").value.trim();
+  document.getElementById("recipeColor").value = document.getElementById("builderRecipeColor").value.trim();
+  setRecipeMasterNameField(masterName);
+  document.getElementById("hexCode").value = document.getElementById("builderHexCode").value.trim();
+  document.getElementById("recipeThans").value = document.getElementById("builderRecipeThans").value;
+  document.getElementById("dyeLines").innerHTML = "";
+  dyes.forEach(dye => addDyeLine(dye.name, dye.qty, true));
+
+  const saved = await saveRecipe();
+  if(saved) clearRecipeBuilder();
 }
 
 function renderRecipes(){
@@ -10260,6 +10487,7 @@ function renderAll(){
   renderRecipes();
   renderRecipeSelect();
   renderMultiCostingSelect();
+  renderRecipeBuilder();
   renderRecipeCompareSelectors();
   renderPrograms();
   renderAuditLogs();
